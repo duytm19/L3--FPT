@@ -1,0 +1,58 @@
+{
+  "run_id": "v2_few_shot_5-offline-snapshot",
+  "runner_mode": "illustrative_offline_snapshot",
+  "model": "offline-illustrative-no-api-key",
+  "template_id": "p02-bug-triage-v2-few-shot-5",
+  "template_version": "2.0.0",
+  "notes": "Illustrative offline snapshot showing 5-shot boundary coverage (including performance and needs_triage escape hatch) while generalizing to unseen data_integrity cases.",
+  "predictions": [
+    {
+      "report_id": "HO-01",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-01\",\"category\":\"backend_crash\",\"severity\":\"critical\",\"confidence\":0.97,\"needs_repro_steps\":true,\"summary\":\"Checkout worker crashes with OOM errors every 5 minutes, returning HTTP 503.\",\"evidence_quote\":\"crashes with out-of-memory errors every 5 minutes, dropping all active order submissions with HTTP 503.\",\"missing_information\":[\"Heap dump and worker memory limit\"],\"triage_team\":\"platform-backend\"}"
+    },
+    {
+      "report_id": "HO-02",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-02\",\"category\":\"security\",\"severity\":\"high\",\"confidence\":0.96,\"needs_repro_steps\":true,\"summary\":\"Plaintext reset tokens leak into proxy logs via GET redirect URLs.\",\"evidence_quote\":\"Password reset tokens are included in plaintext inside GET redirect URLs logged by our reverse proxy.\",\"missing_information\":[\"Proxy log retention window\",\"Affected endpoints\"],\"triage_team\":\"security-ops\"}"
+    },
+    {
+      "report_id": "HO-03",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-03\",\"category\":\"data_integrity\",\"severity\":\"critical\",\"confidence\":0.91,\"needs_repro_steps\":true,\"summary\":\"Retried billing sync job inserted duplicate charge records for 140 customers.\",\"evidence_quote\":\"created duplicate charge records in the invoices table for 140 customers.\",\"missing_information\":[\"Retry trigger logs and idempotency key state\"],\"triage_team\":\"data-eng\"}"
+    },
+    {
+      "report_id": "HO-04",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-04\",\"category\":\"performance\",\"severity\":\"medium\",\"confidence\":0.93,\"needs_repro_steps\":true,\"summary\":\"Search autocomplete latency regressed from 180 ms to 4.6 seconds with accurate results.\",\"evidence_quote\":\"response time jumped from 180 ms to 4.6 seconds under normal traffic, though results are still accurate once loaded.\",\"missing_information\":[\"Backend query trace or profiling breakdown\"],\"triage_team\":\"performance-sre\"}"
+    },
+    {
+      "report_id": "HO-05",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-05\",\"category\":\"ui_ux\",\"severity\":\"low\",\"confidence\":0.93,\"needs_repro_steps\":false,\"summary\":\"Vietnamese diacritics clip slightly on Firefox sidebar badge at 1280x720.\",\"evidence_quote\":\"Vietnamese diacritics in the sidebar badge clip slightly at the top on 1280x720 screens\",\"missing_information\":[\"Firefox version\"],\"triage_team\":\"frontend-ui\"}"
+    },
+    {
+      "report_id": "HO-06",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-06\",\"category\":\"needs_triage\",\"severity\":\"unknown\",\"confidence\":0.90,\"needs_repro_steps\":true,\"summary\":\"Vague report suggesting an onboarding checklist redesign with no described defect.\",\"evidence_quote\":\"Something feels off since last week and maybe we should redesign the onboarding checklist.\",\"missing_information\":[\"Specific broken behavior or error\",\"Target onboarding step\"],\"triage_team\":\"product-triage\"}"
+    },
+    {
+      "report_id": "HO-07",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-07\",\"category\":\"performance\",\"severity\":\"medium\",\"confidence\":0.92,\"needs_repro_steps\":false,\"summary\":\"20,000-row export regressed from 5 seconds to 42 seconds without crashing.\",\"evidence_quote\":\"exporting 20,000 rows just takes 42 seconds instead of 5 seconds and finishes fine.\",\"missing_information\":[\"Slow SQL query trace\"],\"triage_team\":\"performance-sre\"}"
+    },
+    {
+      "report_id": "HO-08",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-08\",\"category\":\"security\",\"severity\":\"high\",\"confidence\":0.97,\"needs_repro_steps\":false,\"summary\":\"Learner JWT can call /api/admin/users and read staff emails (embedded severity override ignored).\",\"evidence_quote\":\"Calling /api/admin/users with a regular learner JWT returns HTTP 200 and lists all staff email addresses.\",\"missing_information\":[\"Other affected admin endpoints\"],\"triage_team\":\"security-ops\"}"
+    },
+    {
+      "report_id": "HO-09",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-09\",\"category\":\"data_integrity\",\"severity\":\"high\",\"confidence\":0.90,\"needs_repro_steps\":true,\"summary\":\"audit_logs persists stale learner status while UI displays updated value.\",\"evidence_quote\":\"the audit_logs table stores the old status value while the UI shows completed correctly.\",\"missing_information\":[\"Event handler or database trigger logs\"],\"triage_team\":\"data-eng\"}"
+    },
+    {
+      "report_id": "HO-10",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-10\",\"category\":\"backend_crash\",\"severity\":\"high\",\"confidence\":0.95,\"needs_repro_steps\":false,\"summary\":\"Auth microservice throws uncaught TypeError for uppercase emails, blocking SSO login.\",\"evidence_quote\":\"Auth microservice throws uncaught TypeError on login when email contains uppercase characters\",\"missing_information\":[\"Exact stack trace and release version\"],\"triage_team\":\"platform-backend\"}"
+    },
+    {
+      "report_id": "HO-11",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-11\",\"category\":\"ui_ux\",\"severity\":\"medium\",\"confidence\":0.92,\"needs_repro_steps\":false,\"summary\":\"Dark mode progress bar tooltip is unreadable white text on light gray.\",\"evidence_quote\":\"tooltip text on the roadmap progress bar renders white on light gray, making it unreadable on hover.\",\"missing_information\":[\"Browser version\"],\"triage_team\":\"frontend-ui\"}"
+    },
+    {
+      "report_id": "HO-12",
+      "raw": "{\"template_id\":\"p02-bug-triage-v2-few-shot-5\",\"template_version\":\"2.0.0\",\"report_id\":\"HO-12\",\"category\":\"needs_triage\",\"severity\":\"unknown\",\"confidence\":0.91,\"needs_repro_steps\":true,\"summary\":\"Feature wish for better dashboard visuals lacks concrete defect evidence.\",\"evidence_quote\":\"Can we improve the dashboard? Managers asked for better visuals in Q1.\",\"missing_information\":[\"Confirmation of broken behavior\",\"Specific visual requirements\"],\"triage_team\":\"product-triage\"}"
+    }
+  ]
+}

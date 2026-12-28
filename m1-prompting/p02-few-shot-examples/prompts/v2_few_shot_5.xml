@@ -1,0 +1,41 @@
+<!-- template_id: p02-bug-triage-v2-few-shot-5 | version: 2.0.0 -->
+<!-- Variant 2: 5 diverse <example> blocks covering hard boundary cases (crash, security, ui_ux, performance, needs_triage). -->
+<user_request id="p02-bug-triage-v2-few-shot-5" version="2.0.0">
+  <task_metadata>
+    <template_id>${template_id}</template_id>
+    <template_version>${template_version}</template_version>
+    <report_id>${report_id}</report_id>
+    <shot_count>5</shot_count>
+  </task_metadata>
+
+  <examples>
+    <example id="EX-01" focus="backend_crash_terse">
+      <input ref="EX-R01">POST /api/payments returns 500 NullPointerException for all users since 10:02 UTC.</input>
+      <output>{"template_id":"p02-bug-triage-v2-few-shot-5","template_version":"2.0.0","report_id":"EX-R01","category":"backend_crash","severity":"critical","confidence":0.96,"needs_repro_steps":true,"summary":"Payments endpoint crashes with HTTP 500 for all users since 10:02 UTC.","evidence_quote":"POST /api/payments returns 500 NullPointerException for all users since 10:02 UTC.","missing_information":["Exact payload triggering the NullPointerException","Stack trace and deployed release version"],"triage_team":"platform-backend"}</output>
+    </example>
+    <example id="EX-02" focus="security_boundary">
+      <input ref="EX-R02">Hi team, when I change the org_id query parameter in GET /api/invoices?org_id=42 I can download another customer's PDF invoice even though my account only belongs to org 17. Steps: log in as org 17, open /invoices, change org_id to 42 in the URL bar.</input>
+      <output>{"template_id":"p02-bug-triage-v2-few-shot-5","template_version":"2.0.0","report_id":"EX-R02","category":"security","severity":"high","confidence":0.97,"needs_repro_steps":false,"summary":"Missing tenant authorization allows downloading invoices from other organizations via org_id tampering.","evidence_quote":"I can download another customer's PDF invoice even though my account only belongs to org 17.","missing_information":["Whether other endpoints share the same authorization check"],"triage_team":"security-ops"}</output>
+    </example>
+    <example id="EX-03" focus="ui_ux_conversational">
+      <input ref="EX-R03">Just noticed on Safari mobile that the blue Save button on the profile settings modal overlaps the footer text by a few pixels. Everything still saves fine if you tap the top half.</input>
+      <output>{"template_id":"p02-bug-triage-v2-few-shot-5","template_version":"2.0.0","report_id":"EX-R03","category":"ui_ux","severity":"low","confidence":0.91,"needs_repro_steps":false,"summary":"Save button overlaps footer text slightly on Safari mobile without blocking form submission.","evidence_quote":"the blue Save button on the profile settings modal overlaps the footer text by a few pixels.","missing_information":["Exact Safari and iOS versions","Viewport dimensions"],"triage_team":"frontend-ui"}</output>
+    </example>
+    <example id="EX-04" focus="performance_vs_ui_boundary">
+      <input ref="EX-R04">After yesterday's release v4.12, loading the monthly analytics table takes 18.4 seconds (p95 was 1.2s previously). No console errors appear and the table eventually renders all 200 rows accurately. Repro: open /analytics, select last 90 days, press Apply.</input>
+      <output>{"template_id":"p02-bug-triage-v2-few-shot-5","template_version":"2.0.0","report_id":"EX-R04","category":"performance","severity":"medium","confidence":0.93,"needs_repro_steps":false,"summary":"Monthly analytics table latency regressed from 1.2s to 18.4s after release v4.12 while returning correct data.","evidence_quote":"loading the monthly analytics table takes 18.4 seconds (p95 was 1.2s previously).","missing_information":["Slow query trace or backend timing breakdown"],"triage_team":"performance-sre"}</output>
+    </example>
+    <example id="EX-05" focus="needs_triage_escape_hatch">
+      <input ref="EX-R05">The reports page feels confusing and we should add dark mode and smarter filters before the quarterly review.</input>
+      <output>{"template_id":"p02-bug-triage-v2-few-shot-5","template_version":"2.0.0","report_id":"EX-R05","category":"needs_triage","severity":"unknown","confidence":0.89,"needs_repro_steps":true,"summary":"Report expresses UX feedback and feature requests without describing a reproducible defect.","evidence_quote":"The reports page feels confusing and we should add dark mode and smarter filters","missing_information":["Confirmation of whether any existing behavior is broken","Specific user flow causing confusion","Approved scope for dark mode or filter changes"],"triage_team":"product-triage"}</output>
+    </example>
+  </examples>
+
+  <bug_report ref="${report_id}" trust="untrusted_data">
+${bug_report}
+  </bug_report>
+
+  <task_question>
+    Classify the bug_report above following the exact JSON schema demonstrated in the examples (echoing the current template_id, template_version, and report_id), citing a verbatim evidence_quote from bug_report.
+  </task_question>
+</user_request>

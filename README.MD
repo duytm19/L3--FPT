@@ -6,6 +6,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 
 ### Module 1 · Prompting (`m1-prompting/`)
 - [P01 — Instruction & context design](./m1-prompting/p01-instruction-and-context-design/README.md): Thiết kế prompt XML tách rõ system/context/data/question, JSON Schema cho bài toán trích acceptance criteria, 5 output mẫu có grounding, renderer/validator và unit tests.
+- [P02 — Few-shot examples](./m1-prompting/p02-few-shot-examples/README.md): Phân loại bug report với 3 phiên bản prompt (`0` / `3` / `5` `<example>`), tập holdout 12 case khóa SHA-256 (0 leakage), harness so sánh kèm confusion matrix và unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 

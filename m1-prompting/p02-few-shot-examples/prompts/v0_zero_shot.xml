@@ -1,0 +1,18 @@
+<!-- template_id: p02-bug-triage-v0-zero-shot | version: 1.0.0 -->
+<!-- Baseline: clear instructions and output contract, zero <example> blocks. -->
+<user_request id="p02-bug-triage-v0-zero-shot" version="1.0.0">
+  <task_metadata>
+    <template_id>${template_id}</template_id>
+    <template_version>${template_version}</template_version>
+    <report_id>${report_id}</report_id>
+    <shot_count>0</shot_count>
+  </task_metadata>
+
+  <bug_report ref="${report_id}" trust="untrusted_data">
+${bug_report}
+  </bug_report>
+
+  <task_question>
+    Classify the bug_report above into the exact JSON schema defined in output_contract, citing a verbatim evidence_quote and choosing the right category, severity, and triage_team.
+  </task_question>
+</user_request>

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/p02-bug-triage.schema.json",
+  "title": "BugReportTriage",
+  "description": "Strict structured output contract for P02 few-shot bug report classification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "template_version",
+    "report_id",
+    "category",
+    "severity",
+    "confidence",
+    "needs_repro_steps",
+    "summary",
+    "evidence_quote",
+    "missing_information",
+    "triage_team"
+  ],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "template_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "backend_crash",
+        "security",
+        "ui_ux",
+        "performance",
+        "data_integrity",
+        "needs_triage"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "needs_repro_steps": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 240
+    },
+    "evidence_quote": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 300
+    },
+    "missing_information": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 200
+      }
+    },
+    "triage_team": {
+      "type": "string",
+      "enum": [
+        "platform-backend",
+        "security-ops",
+        "frontend-ui",
+        "performance-sre",
+        "data-eng",
+        "product-triage"
+      ]
+    }
+  }
+}

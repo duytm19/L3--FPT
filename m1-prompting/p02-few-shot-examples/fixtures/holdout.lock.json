@@ -1,0 +1,19 @@
+{
+  "holdout_file": "fixtures/holdout.json",
+  "sha256": "3fb9bd97e7027d3aacd0fcaa99442b6daa2683166c3afb7b11afb728c7b3614b",
+  "case_count": 12,
+  "report_ids": [
+    "HO-01",
+    "HO-02",
+    "HO-03",
+    "HO-04",
+    "HO-05",
+    "HO-06",
+    "HO-07",
+    "HO-08",
+    "HO-09",
+    "HO-10",
+    "HO-11",
+    "HO-12"
+  ]
+}
