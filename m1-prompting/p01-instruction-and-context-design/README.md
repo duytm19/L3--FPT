@@ -69,7 +69,3 @@ python3 -m unittest discover -s m1-prompting/p01-instruction-and-context-design/
   - `case-05-missing-context` — `status=insufficient_evidence`, `ac=0`, `ambiguities=2` (abstain trung thực)
 - **Abstention rate:** `1/5 (20.0%)`
 - **Unit tests:** `9/9 passed`
-
-## 5. Gợi ý nội dung điền vào ô "Bạn đã làm thế nào" khi nộp bài
-
-> Mình thiết kế bộ prompt v2.0.0 tách rõ system prompt (`prompts/system.xml`) và user template (`prompts/user_template.xml`) theo thứ tự ổn định → biến động (context dài trước, input untrusted giữa, câu hỏi cuối), nêu rõ đối tượng đọc, mục đích, độ dài, giá trị mặc định `unknown` / `insufficient_evidence` / `cannot_extract`, và lý do (`<reason>`) của từng ràng buộc theo hướng tích cực (không dùng ALL CAPS / MUST). Mình định nghĩa JSON Schema chặt tại `schemas/acceptance_criteria.schema.json`, chuẩn bị 5 bộ spec + 5 output mẫu (bao gồm case bình thường, boundary, prompt-injection giả mạo đóng thẻ XML, xung đột thông tin và thiếu dữ liệu) và viết `src/prompt_runner.py` để render strict (báo lỗi nếu thiếu biến, escape XML), log `template_id` / `version` / `sha256`, validate schema + đối chiếu nguyên văn `evidence_quote`, và retry tối đa 2 lần kèm lỗi validation cụ thể. Kết quả validate 5/5 (100%) và 9/9 unit tests pass.
