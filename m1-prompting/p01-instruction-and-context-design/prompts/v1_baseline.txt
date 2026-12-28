@@ -1,0 +1,3 @@
+Read the following requirement and write the acceptance criteria in JSON format. Make it complete and accurate.
+
+{input_specification}

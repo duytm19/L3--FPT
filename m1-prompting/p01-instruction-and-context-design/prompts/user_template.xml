@@ -1,0 +1,24 @@
+<!-- template_id: p01-ac-extractor-user | version: 2.0.0 -->
+<!-- Ordering: stable metadata & background context first (cacheable prefix), variable untrusted input next, task question last. -->
+<user_request id="p01-ac-extractor-user" version="2.0.0">
+  <task_metadata>
+    <template_id>${template_id}</template_id>
+    <template_version>${template_version}</template_version>
+    <target_audience>${target_audience}</target_audience>
+    <max_criteria>${max_criteria}</max_criteria>
+  </task_metadata>
+
+  <context_documents>
+    <document ref="${context_ref}">
+${context_documents}
+    </document>
+  </context_documents>
+
+  <input_specification ref="${spec_ref}" trust="untrusted_data">
+${input_specification}
+  </input_specification>
+
+  <task_question>
+    Extract all testable acceptance criteria supported by the context_documents and input_specification above, citing exact quotes with their source_ref values, and return the result as a single JSON object matching the output_contract.
+  </task_question>
+</user_request>

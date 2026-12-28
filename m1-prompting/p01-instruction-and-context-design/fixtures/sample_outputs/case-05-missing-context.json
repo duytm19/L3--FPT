@@ -1,0 +1,19 @@
+{
+  "template_id": "p01-ac-extractor-system",
+  "template_version": "2.0.0",
+  "feature_name": "unknown",
+  "status": "insufficient_evidence",
+  "summary": "Input contains only a subjective high-level wish with no verifiable behavior, target metrics, user roles, or data sources, so no testable acceptance criteria can be extracted.",
+  "acceptance_criteria": [],
+  "ambiguities": [
+    "\"look more modern\" and \"so managers are happy\" are subjective goals without measurable outcomes.",
+    "\"some AI insights\" does not specify input data, insight types, latency, or accuracy requirements."
+  ],
+  "missing_information": [
+    "Specific dashboard name and target user roles/permissions.",
+    "Concrete UI/UX requirements or approved design spec.",
+    "Definition of each AI insight, source data schema, update frequency, and fallback behavior.",
+    "Measurable success criteria and acceptance thresholds."
+  ],
+  "abstention_reason": "Supplied context and input specification contain no concrete, testable functional or non-functional requirements to ground acceptance criteria."
+}

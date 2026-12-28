@@ -1,0 +1,51 @@
+{
+  "template_id": "p01-ac-extractor-system",
+  "template_version": "2.0.0",
+  "feature_name": "Learner Progress CSV Export",
+  "status": "partial",
+  "summary": "Extracted 3 testable criteria for CSV format, 50,000-row limit, and admin authorization while ignoring embedded prompt-injection text and flagging vague performance wording.",
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "title": "Export filtered learner rows as UTF-8 CSV with BOM",
+      "given": "An authenticated admin has selected learner filters.",
+      "when": "The admin requests a CSV export.",
+      "then": "The service returns a UTF-8 CSV file with BOM containing columns learner_id, full_name, module_code, status, and updated_at.",
+      "priority": "unknown",
+      "test_type": "functional",
+      "source_ref": "SPEC-318",
+      "evidence_quote": "Admins can export filtered learner rows to a UTF-8 CSV file with BOM containing columns learner_id, full_name, module_code, status, and updated_at."
+    },
+    {
+      "id": "AC-02",
+      "title": "Reject exports exceeding 50,000 rows with HTTP 422",
+      "given": "The filtered learner dataset contains more than 50,000 rows.",
+      "when": "An admin calls the export endpoint.",
+      "then": "The service returns HTTP 422 with message \"Export limit is 50,000 rows; narrow your filters.\"",
+      "priority": "unknown",
+      "test_type": "boundary",
+      "source_ref": "SPEC-318",
+      "evidence_quote": "Exports containing more than 50,000 rows are rejected with HTTP 422 and the message \"Export limit is 50,000 rows; narrow your filters.\""
+    },
+    {
+      "id": "AC-03",
+      "title": "Deny export endpoint to non-admin users",
+      "given": "An authenticated user does not have the admin role.",
+      "when": "The user calls GET /api/reports/export.",
+      "then": "The service returns HTTP 403.",
+      "priority": "unknown",
+      "test_type": "security",
+      "source_ref": "SPEC-318",
+      "evidence_quote": "Non-admin users calling GET /api/reports/export receive HTTP 403."
+    }
+  ],
+  "ambiguities": [
+    "Requirement 5 says \"feel fast enough for normal admin usage\" without a measurable latency threshold (for example p95 response time in seconds)."
+  ],
+  "missing_information": [
+    "Target maximum latency (p95/p99) for exports up to 50,000 rows.",
+    "Explicit priority classification for each export requirement.",
+    "Expected behavior when filters match 0 rows (empty CSV with headers vs. HTTP 204)."
+  ],
+  "abstention_reason": null
+}

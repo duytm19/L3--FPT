@@ -1,0 +1,56 @@
+{
+  "template_id": "p01-ac-extractor-system",
+  "template_version": "2.0.0",
+  "feature_name": "Promo Code Discount",
+  "status": "ok",
+  "summary": "Extracted 4 testable acceptance criteria covering the 10% capped discount rule, 500,000 VND minimum subtotal boundary, invalid/expired code rejection, and single-code replacement.",
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "title": "Apply 10% discount capped at 100,000 VND",
+      "given": "A cart has an eligible subtotal of at least 500,000 VND.",
+      "when": "The customer applies a valid percentage promo code.",
+      "then": "The server reduces the cart subtotal by 10%, capped at 100,000 VND.",
+      "priority": "high",
+      "test_type": "boundary",
+      "source_ref": "SPEC-204",
+      "evidence_quote": "Applying a valid percentage promo code reduces the cart subtotal by 10%, capped at 100,000 VND."
+    },
+    {
+      "id": "AC-02",
+      "title": "Reject promo code below 500,000 VND subtotal",
+      "given": "A cart has a subtotal strictly below 500,000 VND.",
+      "when": "The customer submits a promo code.",
+      "then": "The server returns HTTP 400 with error code PROMO_MIN_SUBTOTAL_NOT_MET.",
+      "priority": "high",
+      "test_type": "boundary",
+      "source_ref": "SPEC-204",
+      "evidence_quote": "Orders with a subtotal below 500,000 VND are ineligible for the promo code and receive HTTP 400 with error code PROMO_MIN_SUBTOTAL_NOT_MET."
+    },
+    {
+      "id": "AC-03",
+      "title": "Reject expired or deactivated promo codes",
+      "given": "A promo code is expired or deactivated.",
+      "when": "The customer attempts to apply it to a cart.",
+      "then": "The server returns HTTP 400 with error code PROMO_INVALID and leaves the cart total unchanged.",
+      "priority": "high",
+      "test_type": "negative",
+      "source_ref": "SPEC-204",
+      "evidence_quote": "Expired or deactivated promo codes return HTTP 400 with error code PROMO_INVALID and leave the cart total unchanged."
+    },
+    {
+      "id": "AC-04",
+      "title": "Limit orders to 1 promo code with safe replacement",
+      "given": "A cart already has 1 applied promo code.",
+      "when": "The customer submits a second promo code.",
+      "then": "The server replaces the previous code only after server validation of the new code succeeds.",
+      "priority": "high",
+      "test_type": "functional",
+      "source_ref": "SPEC-204",
+      "evidence_quote": "Customers can apply at most 1 promo code per order; submitting a second code replaces the previous code only after server validation succeeds."
+    }
+  ],
+  "ambiguities": [],
+  "missing_information": [],
+  "abstention_reason": null
+}

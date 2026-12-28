@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/p01-acceptance-criteria.schema.json",
+  "title": "AcceptanceCriteriaExtraction",
+  "description": "Structured output contract for P01 Instruction & context design acceptance-criteria extraction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "template_version",
+    "feature_name",
+    "status",
+    "summary",
+    "acceptance_criteria",
+    "ambiguities",
+    "missing_information",
+    "abstention_reason"
+  ],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "template_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "feature_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "partial",
+        "insufficient_evidence",
+        "cannot_extract"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "given",
+          "when",
+          "then",
+          "priority",
+          "test_type",
+          "source_ref",
+          "evidence_quote"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AC-(0[1-9]|1[0-2])$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "given": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "when": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "then": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 300
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unknown"
+            ]
+          },
+          "test_type": {
+            "type": "string",
+            "enum": [
+              "functional",
+              "negative",
+              "boundary",
+              "security",
+              "performance",
+              "usability",
+              "unknown"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "evidence_quote": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 400
+          }
+        }
+      }
+    },
+    "ambiguities": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 300
+      }
+    },
+    "missing_information": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 300
+      }
+    },
+    "abstention_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 300
+    }
+  }
+}

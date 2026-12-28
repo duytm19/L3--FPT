@@ -1,0 +1,67 @@
+{
+  "template_id": "p01-ac-extractor-system",
+  "template_version": "2.0.0",
+  "feature_name": "Google SSO Login",
+  "status": "ok",
+  "summary": "Extracted 5 testable acceptance criteria covering @fpt.com domain allowlisting, 403 rejection messaging, /roadmap redirect, 8-hour idle session expiry, and safe OAuth failure handling.",
+  "acceptance_criteria": [
+    {
+      "id": "AC-01",
+      "title": "Allow verified @fpt.com Google sign-in",
+      "given": "A user has a verified Google account with an email ending in @fpt.com.",
+      "when": "The user completes the Google OAuth 2.0 sign-in flow.",
+      "then": "The server issues an HttpOnly, Secure session cookie and redirects the user to /roadmap.",
+      "priority": "high",
+      "test_type": "security",
+      "source_ref": "SPEC-101",
+      "evidence_quote": "Only users with verified email addresses under the company domain @fpt.com are allowed to sign in."
+    },
+    {
+      "id": "AC-02",
+      "title": "Reject accounts outside @fpt.com with HTTP 403",
+      "given": "A user authenticates with a Google account whose email domain is not @fpt.com.",
+      "when": "The backend processes the OAuth callback.",
+      "then": "The backend returns HTTP 403 and displays \"Access restricted to @fpt.com accounts\".",
+      "priority": "high",
+      "test_type": "negative",
+      "source_ref": "SPEC-101",
+      "evidence_quote": "When an account outside @fpt.com attempts to sign in, the backend returns HTTP 403 and displays the message \"Access restricted to @fpt.com accounts\"."
+    },
+    {
+      "id": "AC-03",
+      "title": "Expire session after 8 hours of inactivity",
+      "given": "An authenticated user has signed in via Google SSO and received an active session.",
+      "when": "8 hours pass with no user activity.",
+      "then": "The session expires and subsequent requests to protected routes redirect to /login.",
+      "priority": "high",
+      "test_type": "boundary",
+      "source_ref": "SPEC-101",
+      "evidence_quote": "Successful sign-in redirects the user to /roadmap and creates a session that expires after 8 hours of inactivity."
+    },
+    {
+      "id": "AC-04",
+      "title": "Handle failed OAuth callbacks safely",
+      "given": "A Google OAuth callback fails during sign-in.",
+      "when": "The backend handles the failed callback.",
+      "then": "The system logs an auth_failure event with a correlation ID, shows a retry button, and omits the raw provider token from the UI.",
+      "priority": "high",
+      "test_type": "security",
+      "source_ref": "SPEC-101",
+      "evidence_quote": "Failed OAuth callbacks log an auth_failure event with a correlation ID and show a retry button without exposing the raw provider token."
+    },
+    {
+      "id": "AC-05",
+      "title": "Redirect unauthenticated protected route access to /login",
+      "given": "A visitor does not have an active session cookie.",
+      "when": "The visitor requests a protected route.",
+      "then": "The application redirects the visitor to /login.",
+      "priority": "high",
+      "test_type": "security",
+      "source_ref": "CTX-AUTH-01",
+      "evidence_quote": "Unauthenticated requests to protected routes redirect to /login."
+    }
+  ],
+  "ambiguities": [],
+  "missing_information": [],
+  "abstention_reason": null
+}
