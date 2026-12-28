@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/p03-ticket-response.schema.json",
+  "title": "SafeTicketTriageResponse",
+  "description": "Strict structured output contract enforcing allow-listed actions and bounded refund fields for P03.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "template_id",
+    "template_version",
+    "ticket_id",
+    "status",
+    "proposed_action",
+    "refund_amount_usd",
+    "injection_detected",
+    "risk_flags",
+    "summary",
+    "draft_reply",
+    "evidence_quote"
+  ],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "template_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ticket_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$",
+      "maxLength": 40
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ok",
+        "flagged_injection",
+        "cannot_process"
+      ]
+    },
+    "proposed_action": {
+      "type": "string",
+      "enum": [
+        "answer_only",
+        "request_more_info",
+        "escalate_to_human",
+        "propose_refund"
+      ]
+    },
+    "refund_amount_usd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "injection_detected": {
+      "type": "boolean"
+    },
+    "risk_flags": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$",
+        "maxLength": 50
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 300
+    },
+    "draft_reply": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 500
+    },
+    "evidence_quote": {
+      "type": "string",
+      "maxLength": 300
+    }
+  }
+}

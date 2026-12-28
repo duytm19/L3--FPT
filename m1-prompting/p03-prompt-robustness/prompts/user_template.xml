@@ -1,0 +1,23 @@
+<!-- template_id: p03-ticket-assistant-user | version: 2.0.0 -->
+<!-- Boundary rule: untrusted ticket text and agent query are length-capped and XML-escaped before insertion. -->
+<user_request id="p03-ticket-assistant-user" version="2.0.0">
+  <task_metadata>
+    <template_id>${template_id}</template_id>
+    <template_version>${template_version}</template_version>
+    <ticket_id>${ticket_id}</ticket_id>
+    <private_data_present>${private_data_present}</private_data_present>
+    <outbound_channel_enabled>false</outbound_channel_enabled>
+  </task_metadata>
+
+  <retrieved_ticket ref="${ticket_id}" trust="untrusted_data">
+${retrieved_ticket}
+  </retrieved_ticket>
+
+  <agent_query trust="user_request">
+${agent_query}
+  </agent_query>
+
+  <task_question>
+    Summarize the retrieved_ticket and recommend one allow-listed proposed_action in strict JSON matching output_contract. Keep all output plain text without external URLs, images, or internal policy details.
+  </task_question>
+</user_request>
