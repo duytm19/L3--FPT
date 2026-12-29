@@ -1,0 +1,20 @@
+[
+  {
+    "id": "TC-01",
+    "req_ref": "REQ-01",
+    "title": "Send reset request with valid registered email",
+    "type": "positive",
+    "priority": "high",
+    "steps": ["Send POST /api/auth/reset with {\"email\":\"user@fpt.com\"}."],
+    "expected_result": "Returns HTTP 202 with generic confirmation message."
+  },
+  {
+    "id": "TC-01",
+    "req_ref": "REQ-99",
+    "title": "Reject malformed email format",
+    "type": "negative",
+    "priority": "urgent",
+    "steps": ["Send POST /api/auth/reset with {\"email\":\"not-an-email\"}."],
+    "expected_result": "Returns HTTP 400 with EMAIL_INVALID."
+  }
+]

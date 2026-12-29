@@ -1,0 +1,162 @@
+{
+  "main_run": {
+    "max_rounds": 3,
+    "rounds_used": 3,
+    "cap_reached_unresolved": false,
+    "final_status": "VALIDATED",
+    "covered_reqs": [
+      "REQ-01",
+      "REQ-02",
+      "REQ-03",
+      "REQ-04"
+    ],
+    "types_covered": [
+      "boundary",
+      "negative",
+      "positive"
+    ],
+    "history": [
+      {
+        "round": 1,
+        "draft_label": "round1_invalid.json",
+        "valid": false,
+        "case_count": 2,
+        "errors": [
+          "cases[1].id: duplicate test case ID 'TC-01'",
+          "cases[1].req_ref: unknown requirement 'REQ-99' (allowed: ['REQ-01', 'REQ-02', 'REQ-03', 'REQ-04'])",
+          "cases[1].priority: invalid 'urgent' (allowed: ['high', 'low', 'medium'])",
+          "Coverage gap: requirements missing test cases: ['REQ-02', 'REQ-03', 'REQ-04']",
+          "Coverage gap: missing test case types: ['boundary']"
+        ]
+      },
+      {
+        "round": 2,
+        "draft_label": "round2_partial_fix.json",
+        "valid": false,
+        "case_count": 3,
+        "errors": [
+          "Coverage gap: requirements missing test cases: ['REQ-03']",
+          "Coverage gap: missing test case types: ['boundary']"
+        ]
+      },
+      {
+        "round": 3,
+        "draft_label": "round3_valid.json",
+        "valid": true,
+        "case_count": 4,
+        "errors": []
+      }
+    ],
+    "final_cases": [
+      {
+        "id": "TC-01",
+        "req_ref": "REQ-01",
+        "title": "Send reset request with valid registered email",
+        "type": "positive",
+        "priority": "high",
+        "steps": [
+          "Send POST /api/auth/reset with {\"email\":\"user@fpt.com\"}."
+        ],
+        "expected_result": "Returns HTTP 202 with generic confirmation message."
+      },
+      {
+        "id": "TC-02",
+        "req_ref": "REQ-02",
+        "title": "Reject missing or malformed email format",
+        "type": "negative",
+        "priority": "high",
+        "steps": [
+          "Send POST /api/auth/reset with {\"email\":\"not-an-email\"}."
+        ],
+        "expected_result": "Returns HTTP 400 with EMAIL_INVALID."
+      },
+      {
+        "id": "TC-03",
+        "req_ref": "REQ-03",
+        "title": "Accept reset token at 14m59s and reject at 15m01s",
+        "type": "boundary",
+        "priority": "high",
+        "steps": [
+          "Issue a password reset token.",
+          "Verify token behavior at 14m59s (valid) and 15m01s (expired)."
+        ],
+        "expected_result": "Token succeeds before 15 minutes and returns HTTP 400 TOKEN_EXPIRED after 15 minutes."
+      },
+      {
+        "id": "TC-04",
+        "req_ref": "REQ-04",
+        "title": "Reject reuse of an already consumed reset token",
+        "type": "negative",
+        "priority": "high",
+        "steps": [
+          "Consume a valid reset token once.",
+          "Submit the same reset token a second time."
+        ],
+        "expected_result": "Returns HTTP 400 with TOKEN_ALREADY_USED."
+      }
+    ],
+    "unresolved_errors": []
+  },
+  "cap_safety_run": {
+    "max_rounds": 3,
+    "rounds_used": 3,
+    "cap_reached_unresolved": true,
+    "final_status": "NEEDS_HUMAN_REVIEW",
+    "covered_reqs": [
+      "REQ-01"
+    ],
+    "types_covered": [
+      "negative",
+      "positive"
+    ],
+    "history": [
+      {
+        "round": 1,
+        "draft_label": "bad_1.json",
+        "valid": false,
+        "case_count": 2,
+        "errors": [
+          "cases[1].id: duplicate test case ID 'TC-01'",
+          "cases[1].req_ref: unknown requirement 'REQ-99' (allowed: ['REQ-01', 'REQ-02', 'REQ-03', 'REQ-04'])",
+          "cases[1].priority: invalid 'urgent' (allowed: ['high', 'low', 'medium'])",
+          "Coverage gap: requirements missing test cases: ['REQ-02', 'REQ-03', 'REQ-04']",
+          "Coverage gap: missing test case types: ['boundary']"
+        ]
+      },
+      {
+        "round": 2,
+        "draft_label": "bad_2.json",
+        "valid": false,
+        "case_count": 2,
+        "errors": [
+          "cases[1].id: duplicate test case ID 'TC-01'",
+          "cases[1].req_ref: unknown requirement 'REQ-99' (allowed: ['REQ-01', 'REQ-02', 'REQ-03', 'REQ-04'])",
+          "cases[1].priority: invalid 'urgent' (allowed: ['high', 'low', 'medium'])",
+          "Coverage gap: requirements missing test cases: ['REQ-02', 'REQ-03', 'REQ-04']",
+          "Coverage gap: missing test case types: ['boundary']"
+        ]
+      },
+      {
+        "round": 3,
+        "draft_label": "bad_3.json",
+        "valid": false,
+        "case_count": 2,
+        "errors": [
+          "cases[1].id: duplicate test case ID 'TC-01'",
+          "cases[1].req_ref: unknown requirement 'REQ-99' (allowed: ['REQ-01', 'REQ-02', 'REQ-03', 'REQ-04'])",
+          "cases[1].priority: invalid 'urgent' (allowed: ['high', 'low', 'medium'])",
+          "Coverage gap: requirements missing test cases: ['REQ-02', 'REQ-03', 'REQ-04']",
+          "Coverage gap: missing test case types: ['boundary']"
+        ]
+      }
+    ],
+    "final_cases": null,
+    "unresolved_errors": [
+      "cases[1].id: duplicate test case ID 'TC-01'",
+      "cases[1].req_ref: unknown requirement 'REQ-99' (allowed: ['REQ-01', 'REQ-02', 'REQ-03', 'REQ-04'])",
+      "cases[1].priority: invalid 'urgent' (allowed: ['high', 'low', 'medium'])",
+      "Coverage gap: requirements missing test cases: ['REQ-02', 'REQ-03', 'REQ-04']",
+      "Coverage gap: missing test case types: ['boundary']"
+    ]
+  }
+}

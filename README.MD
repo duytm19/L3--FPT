@@ -14,6 +14,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [S03 — Skill testing & safety](./m2-skill/s03-skill-testing-and-safety/README.md): Skill `safe-deploy-check/` từ chối môi trường không hợp lệ, bộ 24 prompt trigger + 8 ca outcome chạy thật, AST supply-chain audit, checklist review script và unit tests.
 - [S04 — Description & trigger engineering](./m2-skill/s04-description-and-trigger-engineering/README.md): Skill `jmeter-plan-review/` tinh chỉnh mô tả `v1` → `v2` → `v3` cùng 2 sibling skill, ma trận 24 prompt có nhãn và bảng kết quả kích hoạt/im lặng.
 - [S05 — Skill runtime: tools, scripts & permissions](./m2-skill/s05-skill-runtime-tools-scripts-permissions/README.md): Skill `db-migration-safe/` phân tầng mức tự do High/Medium/Low, bảng quyền + `permissions.manifest.json`, AST permission auditor chạy thật và unit tests.
+- [S06 — Skill instructions: workflows & feedback loops](./m2-skill/s06-skill-instructions-workflows-feedback-loops/README.md): Skill `test-case-generator/` có checklist 5 bước, validator deterministic, vòng sửa lỗi giới hạn 3 vòng kèm log chạy thật và test suite đã render.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -26,5 +27,6 @@ m2-skill/
 ├── s01-agent-skill-anatomy/
 ├── s03-skill-testing-and-safety/
 ├── s04-description-and-trigger-engineering/
-└── s05-skill-runtime-tools-scripts-permissions/
+├── s05-skill-runtime-tools-scripts-permissions/
+└── s06-skill-instructions-workflows-feedback-loops/
 ```
