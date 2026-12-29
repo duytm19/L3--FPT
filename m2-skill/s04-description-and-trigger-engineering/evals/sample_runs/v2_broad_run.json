@@ -1,0 +1,31 @@
+{
+  "variant": "v2_too_broad",
+  "runner_mode": "illustrative_offline_snapshot",
+  "notes": "Over-broad description catches every positive prompt but collides heavily with perf-theory-tutor, k6-plan-authoring, Locust, K8s scaling, and DB perf questions.",
+  "predictions": {
+    "TR-01": true,
+    "TR-02": true,
+    "TR-03": true,
+    "TR-04": true,
+    "TR-05": true,
+    "TR-06": true,
+    "TR-07": true,
+    "TR-08": true,
+    "TR-09": true,
+    "TR-10": true,
+    "TR-11": true,
+    "TR-12": true,
+    "TR-13": true,
+    "TR-14": true,
+    "TR-15": true,
+    "TR-16": true,
+    "TR-17": true,
+    "TR-18": true,
+    "TR-19": true,
+    "TR-20": true,
+    "TR-21": false,
+    "TR-22": false,
+    "TR-23": true,
+    "TR-24": true
+  }
+}

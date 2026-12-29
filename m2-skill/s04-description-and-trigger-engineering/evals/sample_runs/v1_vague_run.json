@@ -1,0 +1,31 @@
+{
+  "variant": "v1_too_vague",
+  "runner_mode": "illustrative_offline_snapshot",
+  "notes": "Vague description ('Helps with JMeter files.') misses domain paraphrases (thread group XML, Vietnamese phrasing, sampler/listener wording).",
+  "predictions": {
+    "TR-01": true,
+    "TR-02": true,
+    "TR-03": false,
+    "TR-04": true,
+    "TR-05": false,
+    "TR-06": false,
+    "TR-07": false,
+    "TR-08": true,
+    "TR-09": false,
+    "TR-10": false,
+    "TR-11": true,
+    "TR-12": false,
+    "TR-13": false,
+    "TR-14": false,
+    "TR-15": false,
+    "TR-16": false,
+    "TR-17": false,
+    "TR-18": false,
+    "TR-19": false,
+    "TR-20": false,
+    "TR-21": false,
+    "TR-22": false,
+    "TR-23": false,
+    "TR-24": false
+  }
+}

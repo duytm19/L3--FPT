@@ -1,0 +1,27 @@
+[
+  { "id": "TR-01", "prompt": "Review my .jmx thread groups before we run tonight's load test.", "should_trigger": true, "bucket": "exact_case_study" },
+  { "id": "TR-02", "prompt": "Audit checkout-load.jmx for missing timers and response assertions.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-03", "prompt": "Check whether View Results Tree is still enabled in my JMeter test plan.", "should_trigger": true, "bucket": "domain_noun_positive" },
+  { "id": "TR-04", "prompt": "Debug why my CSV Data Set Config causes duplicate logins across thread groups in login.jmx.", "should_trigger": true, "bucket": "debug_positive" },
+  { "id": "TR-05", "prompt": "Optimize the ramp-up pacing and timeouts inside our API JMeter plan XML.", "should_trigger": true, "bucket": "optimize_positive" },
+  { "id": "TR-06", "prompt": "Inspect this pasted <ThreadGroup> XML block and flag concurrency risks.", "should_trigger": true, "bucket": "xml_snippet_positive" },
+  { "id": "TR-07", "prompt": "Are my HTTP samplers in search.jmx correlated properly for CSRF tokens?", "should_trigger": true, "bucket": "correlation_positive" },
+  { "id": "TR-08", "prompt": "Check if my JMeter test plan has any infinite loops without scheduler duration.", "should_trigger": true, "bucket": "domain_noun_positive" },
+  { "id": "TR-09", "prompt": "Review giúp mình file api_stress.jmx xem cấu hình thread group ổn chưa.", "should_trigger": true, "bucket": "multilingual_positive" },
+  { "id": "TR-10", "prompt": "Kiểm tra listener và ramp-up trong JMeter plan này trước khi chạy CI.", "should_trigger": true, "bucket": "multilingual_positive" },
+  { "id": "TR-11", "prompt": "Spot memory-heavy listeners in payment-flow.jmx before non-GUI execution.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-12", "prompt": "Audit our JMeter sampler assertions so HTTP 200 error pages are caught.", "should_trigger": true, "bucket": "clear_positive" },
+
+  { "id": "TR-13", "prompt": "Explain load testing and how it differs from stress testing and soak testing.", "should_trigger": false, "bucket": "exact_case_study_theory", "expected_sibling": "perf-theory-tutor" },
+  { "id": "TR-14", "prompt": "What is p95 vs p99 latency and why do teams track tail latency?", "should_trigger": false, "bucket": "theory_sibling", "expected_sibling": "perf-theory-tutor" },
+  { "id": "TR-15", "prompt": "Giải thích khái niệm throughput và concurrency trong kiểm thử hiệu năng.", "should_trigger": false, "bucket": "multilingual_theory", "expected_sibling": "perf-theory-tutor" },
+  { "id": "TR-16", "prompt": "Write a k6 JavaScript load test script with ramping-arrival-rate thresholds.", "should_trigger": false, "bucket": "sibling_k6", "expected_sibling": "k6-plan-authoring" },
+  { "id": "TR-17", "prompt": "Convert this Postman collection into a Grafana k6 .js test file.", "should_trigger": false, "bucket": "sibling_k6", "expected_sibling": "k6-plan-authoring" },
+  { "id": "TR-18", "prompt": "Draft a Locust Python locustfile for simulating checkout traffic.", "should_trigger": false, "bucket": "other_perf_tool" },
+  { "id": "TR-19", "prompt": "How should we calculate ramp-up curves conceptually for a 10,000-user spike test?", "should_trigger": false, "bucket": "near_miss_theory", "expected_sibling": "perf-theory-tutor" },
+  { "id": "TR-20", "prompt": "Tune our Kubernetes HorizontalPodAutoscaler CPU target for peak traffic.", "should_trigger": false, "bucket": "unrelated_infra" },
+  { "id": "TR-21", "prompt": "Review my staged git diff for SQL injection flaws before opening a PR.", "should_trigger": false, "bucket": "other_skill_pr_review" },
+  { "id": "TR-22", "prompt": "Write unit tests for the shopping cart discount calculation function.", "should_trigger": false, "bucket": "unrelated_coding" },
+  { "id": "TR-23", "prompt": "Summarize yesterday's latency incident postmortem into action items.", "should_trigger": false, "bucket": "near_miss_incident_doc" },
+  { "id": "TR-24", "prompt": "Why does my PostgreSQL SELECT query slow down when the orders table hits 1M rows?", "should_trigger": false, "bucket": "unrelated_db_perf" }
+]

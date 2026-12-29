@@ -1,0 +1,31 @@
+{
+  "variant": "v3_engineered",
+  "runner_mode": "illustrative_offline_snapshot",
+  "notes": "Engineered v3 description specifies what + when (.jmx, verbs, domain nouns) + explicit 'Not for ...' exclusions against sibling skills.",
+  "predictions": {
+    "TR-01": true,
+    "TR-02": true,
+    "TR-03": true,
+    "TR-04": true,
+    "TR-05": true,
+    "TR-06": true,
+    "TR-07": true,
+    "TR-08": true,
+    "TR-09": true,
+    "TR-10": true,
+    "TR-11": true,
+    "TR-12": true,
+    "TR-13": false,
+    "TR-14": false,
+    "TR-15": false,
+    "TR-16": false,
+    "TR-17": false,
+    "TR-18": false,
+    "TR-19": false,
+    "TR-20": false,
+    "TR-21": false,
+    "TR-22": false,
+    "TR-23": false,
+    "TR-24": false
+  }
+}

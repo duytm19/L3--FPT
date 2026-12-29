@@ -1,0 +1,1 @@
+Helps with all performance testing, load testing, stress testing, benchmarking, JMeter, k6, Locust, and scaling questions. Use whenever the user mentions speed, load, traffic, throughput, latency, or testing.
