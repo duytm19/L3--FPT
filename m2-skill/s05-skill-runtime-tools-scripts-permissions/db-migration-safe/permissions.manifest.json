@@ -1,0 +1,31 @@
+{
+  "skill_name": "db-migration-safe",
+  "version": "1.0.0",
+  "runtime_note": "Scripts run under the host agent's tool permissions; allowed-tools is experimental/client-dependent.",
+  "scripts": [
+    {
+      "path": "scripts/inspect_migration.py",
+      "host_tool": "Bash (shell exec)",
+      "degree_of_freedom": "medium",
+      "allowed_imports": ["__future__", "argparse", "hashlib", "json", "pathlib", "re", "sys"],
+      "reads_files": true,
+      "writes_files": false,
+      "network_access": false,
+      "subprocess_shell": false,
+      "destructive": false,
+      "why_needed": "Reads the requested .sql file to compute a deterministic SHA-256 checksum and flag risky DDL/DML statements so the model relies on exact data instead of guessing."
+    },
+    {
+      "path": "scripts/dry_run_apply.py",
+      "host_tool": "Bash (shell exec)",
+      "degree_of_freedom": "low",
+      "allowed_imports": ["__future__", "argparse", "hashlib", "json", "pathlib", "re", "sys"],
+      "reads_files": true,
+      "writes_files": false,
+      "network_access": false,
+      "subprocess_shell": false,
+      "destructive": false,
+      "why_needed": "Verifies SHA-256 integrity, strict environment allow-list, production approval ticket, and blocks destructive SQL with exact non-zero exit behavior — no model improvisation allowed."
+    }
+  ]
+}
