@@ -59,7 +59,3 @@ python3 m2-skill/s04-description-and-trigger-engineering/src/eval_s04.py evaluat
 # 2. Chạy toàn bộ 6 unit tests
 python3 -m unittest discover -s m2-skill/s04-description-and-trigger-engineering/tests -v
 ```
-
-## 5. Gợi ý nội dung điền ô "Bạn đã làm thế nào" khi nộp bài
-
-> Mình triển khai đúng case mẫu `jmeter-plan-review` (kèm 2 sibling skill `k6-plan-authoring` và `perf-theory-tutor` để kiểm tra va chạm định tuyến). Mình thử nghiệm 3 phiên bản mô tả: `v1_too_vague` (bị under-trigger, Recall 41.7%), `v2_too_broad` (bị over-trigger sang lý thuyết/k6/Locust/DB, Precision 54.5%), và `v3_engineered` (505 ký tự, nêu rõ what + when gồm `.jmx`, động từ, thuật ngữ JMeter + `Not for ...` loại trừ rõ lý thuyết và k6/Locust). Toàn bộ 24 prompt có nhãn (12 nên kích hoạt / 12 nên im lặng, gồm cả `"Review my .jmx thread groups"` và `"Explain load testing"`) được xuất thành bảng chi tiết trong `evals/trigger_report.md` (ghi chú minh bạch: predictions là snapshot offline do local chưa có API key; linter, đồng bộ `SKILL.md`, validator S01 và 6/6 unit tests chạy thật và đều pass).
