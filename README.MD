@@ -9,11 +9,16 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [P02 — Few-shot examples](./m1-prompting/p02-few-shot-examples/README.md): Phân loại bug report với 3 phiên bản prompt (`0` / `3` / `5` `<example>`), tập holdout 12 case khóa SHA-256 (0 leakage), harness so sánh kèm confusion matrix và unit tests.
 - [P03 — Prompt robustness](./m1-prompting/p03-prompt-robustness/README.md): Ma trận 12 ca tấn công (direct, indirect, jailbreak, Base64, lethal trifecta), XML escaping, validator cưỡng chế bằng code (allow-list, trần hoàn tiền, chặn exfil/canary/SQL), bounded fail-closed retry và unit tests.
 
+### Module 2 · Skill (`m2-skill/`)
+- [S01 — Agent Skill anatomy](./m2-skill/s01-agent-skill-anatomy/README.md): Thư mục skill chuẩn spec `pr-code-review/` (`SKILL.md`, `references/`, `scripts/`, `assets/`), validator tự động kiểm tra spec và unit tests.
+
 ## Quy ước thư mục cho các bài tiếp theo
 
 ```text
 m1-prompting/
 ├── p01-instruction-and-context-design/
-├── p02-few-shot-examples/                # (sẽ thêm sau)
-└── p03-prompt-injection-testing/         # (sẽ thêm sau)
+├── p02-few-shot-examples/
+└── p03-prompt-robustness/
+m2-skill/
+└── s01-agent-skill-anatomy/
 ```
