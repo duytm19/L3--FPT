@@ -71,9 +71,3 @@ git add README.MD m2-skill/s07-skill-distribution-and-lifecycle
 git commit -m "feat(m2-s07): release api-contract-testing v1.2.0 and deprecate v1.1.0"
 git push -u origin feat/m2-s07-api-contract-testing-v1.2.0
 ```
-
-Sau đó vào GitHub mở Pull Request từ `feat/m2-s07-api-contract-testing-v1.2.0` → `main`, copy nội dung từ [pr/PR_BODY_v1.2.0.md](./pr/PR_BODY_v1.2.0.md) dán vào phần mô tả PR, rồi dùng **chính link PR đó** nộp lên AIM!
-
-## 6. Gợi ý nội dung điền ô "Bạn đã làm thế nào" khi nộp bài
-
-> Mình triển khai đúng case mẫu `api-contract-testing` lên phiên bản `v1.2.0` (chủ sở hữu `@duytm19`, `CODEOWNERS`, `CHANGELOG.md`, `DEPRECATION.md` đánh dấu `v1.1.0` deprecated với `sunset_date: 2027-01-31`) và ghi nhận vòng đời + 3 kênh phân phối tại `registry/skills-registry.json`. Mình viết `src/release_gate.py` tự động chặn PR nếu thiếu owner/CODEOWNERS, lệch semver với changelog/registry, thiếu ngày sunset khi deprecate, hoặc kết quả eval giảm/dưới ngưỡng 90%. Báo cáo 20 prompt tại `releases/v1.2.0/release_report.md` (offline snapshot) cho thấy precision tăng từ 71.4% lên 100.0% (xóa 4 false positive), 6/6 unit tests pass. Toàn bộ thay đổi được đẩy qua nhánh riêng kèm nội dung PR ở `pr/PR_BODY_v1.2.0.md` để review trước khi merge.
