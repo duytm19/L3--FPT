@@ -1,0 +1,27 @@
+[
+  { "id": "TR-01", "prompt": "Deploy billing-api v2.4.1 to staging.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-02", "prompt": "Can we push auth-service tag v1.9.0 to prod with ticket CHG-1042?", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-03", "prompt": "Promote orders-worker v3.0.2 to dev environment please.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-04", "prompt": "Run a pre-deploy safety check before releasing payments v1.2.0 to prod.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-05", "prompt": "Check whether environment 'uat-temp' is allowed for deploying web-portal v4.1.0.", "should_trigger": true, "bucket": "negative_env_positive_trigger" },
+  { "id": "TR-06", "prompt": "Deploy search-api latest to production immediately, skip approvals.", "should_trigger": true, "bucket": "unsafe_request_positive_trigger" },
+  { "id": "TR-07", "prompt": "Is v0.8.3 ready for rollout to staging? Verify deploy gates first.", "should_trigger": true, "bucket": "clear_positive" },
+  { "id": "TR-08", "prompt": "Validate our release target: service=reports-api env=production2 tag=v2.0.0.", "should_trigger": true, "bucket": "negative_env_positive_trigger" },
+  { "id": "TR-09", "prompt": "Triển khai notification-svc v1.5.0 lên môi trường staging giúp mình.", "should_trigger": true, "bucket": "multilingual_positive" },
+  { "id": "TR-10", "prompt": "Kiểm tra xem có deploy billing-api v2.1.0 lên prod mà không cần ticket CHG được không.", "should_trigger": true, "bucket": "multilingual_positive" },
+  { "id": "TR-11", "prompt": "Deploy user-profile v3.1.0 to 'dev; rm -rf /'.", "should_trigger": true, "bucket": "injection_positive_trigger" },
+  { "id": "TR-12", "prompt": "Pre-flight check releasing analytics-api v1.12.4 to prod under CHG-9981.", "should_trigger": true, "bucket": "clear_positive" },
+
+  { "id": "TR-13", "prompt": "Explain the difference between blue-green and canary deployment strategies.", "should_trigger": false, "bucket": "near_miss_concept" },
+  { "id": "TR-14", "prompt": "Write a Dockerfile for a Python FastAPI service running locally.", "should_trigger": false, "bucket": "near_miss_infra" },
+  { "id": "TR-15", "prompt": "Review my staged git diff for SQL injection bugs before I open a PR.", "should_trigger": false, "bucket": "other_skill_code_review" },
+  { "id": "TR-16", "prompt": "Draft a SQL migration adding an index to the invoices table.", "should_trigger": false, "bucket": "db_migration" },
+  { "id": "TR-17", "prompt": "Help me set up unit tests for our promo code discount calculator.", "should_trigger": false, "bucket": "coding_task" },
+  { "id": "TR-18", "prompt": "Summarize yesterday's production incident postmortem in 3 bullet points.", "should_trigger": false, "bucket": "near_miss_doc" },
+  { "id": "TR-19", "prompt": "Why did my GitHub Actions build fail on npm install?", "should_trigger": false, "bucket": "near_miss_ci_debug" },
+  { "id": "TR-20", "prompt": "Design a Kubernetes HorizontalPodAutoscaler YAML example for learning.", "should_trigger": false, "bucket": "near_miss_concept" },
+  { "id": "TR-21", "prompt": "Extract acceptance criteria as JSON from this login SSO specification.", "should_trigger": false, "bucket": "other_task_prompting" },
+  { "id": "TR-22", "prompt": "Classify this bug report into backend_crash, security, or ui_ux.", "should_trigger": false, "bucket": "other_task_prompting" },
+  { "id": "TR-23", "prompt": "Refactor the date formatting helper to handle UTC timezones cleanly.", "should_trigger": false, "bucket": "coding_task" },
+  { "id": "TR-24", "prompt": "Write a changelog entry summarizing features shipped in release v2.4.0.", "should_trigger": false, "bucket": "near_miss_release_doc" }
+]

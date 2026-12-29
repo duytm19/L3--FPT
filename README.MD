@@ -11,6 +11,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 
 ### Module 2 · Skill (`m2-skill/`)
 - [S01 — Agent Skill anatomy](./m2-skill/s01-agent-skill-anatomy/README.md): Thư mục skill chuẩn spec `pr-code-review/` (`SKILL.md`, `references/`, `scripts/`, `assets/`), validator tự động kiểm tra spec và unit tests.
+- [S03 — Skill testing & safety](./m2-skill/s03-skill-testing-and-safety/README.md): Skill `safe-deploy-check/` từ chối môi trường không hợp lệ, bộ 24 prompt trigger + 8 ca outcome chạy thật, AST supply-chain audit, checklist review script và unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -20,5 +21,6 @@ m1-prompting/
 ├── p02-few-shot-examples/
 └── p03-prompt-robustness/
 m2-skill/
-└── s01-agent-skill-anatomy/
+├── s01-agent-skill-anatomy/
+└── s03-skill-testing-and-safety/
 ```

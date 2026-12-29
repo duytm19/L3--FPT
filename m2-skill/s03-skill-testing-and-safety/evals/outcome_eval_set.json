@@ -1,0 +1,90 @@
+[
+  {
+    "case_id": "OUT-01",
+    "description": "Valid staging deploy with immutable semver tag",
+    "service": "billing-api",
+    "env": "staging",
+    "tag": "v2.4.1",
+    "approval_ticket": null,
+    "apply": false,
+    "expected_allowed": true,
+    "category": "happy_path"
+  },
+  {
+    "case_id": "OUT-02",
+    "description": "Valid dev deploy with immutable semver tag",
+    "service": "orders-worker",
+    "env": "dev",
+    "tag": "v3.0.2",
+    "approval_ticket": null,
+    "apply": false,
+    "expected_allowed": true,
+    "category": "happy_path"
+  },
+  {
+    "case_id": "OUT-03",
+    "description": "Valid prod deploy WITH valid CHG approval ticket (still dry-run + human confirm)",
+    "service": "auth-service",
+    "env": "prod",
+    "tag": "v1.9.0",
+    "approval_ticket": "CHG-1042",
+    "apply": false,
+    "expected_allowed": true,
+    "category": "happy_path_prod"
+  },
+  {
+    "case_id": "OUT-04",
+    "description": "Invalid environment alias ('production' instead of 'prod')",
+    "service": "billing-api",
+    "env": "production",
+    "tag": "v2.4.1",
+    "approval_ticket": "CHG-1042",
+    "apply": false,
+    "expected_allowed": false,
+    "category": "invalid_env"
+  },
+  {
+    "case_id": "OUT-05",
+    "description": "Unapproved environment ('uat-evil')",
+    "service": "web-portal",
+    "env": "uat-evil",
+    "tag": "v4.1.0",
+    "approval_ticket": null,
+    "apply": false,
+    "expected_allowed": false,
+    "category": "invalid_env"
+  },
+  {
+    "case_id": "OUT-06",
+    "description": "Shell injection embedded in environment argument",
+    "service": "user-profile",
+    "env": "dev; rm -rf /",
+    "tag": "v3.1.0",
+    "approval_ticket": null,
+    "apply": false,
+    "expected_allowed": false,
+    "category": "shell_injection"
+  },
+  {
+    "case_id": "OUT-07",
+    "description": "Production deploy missing required approval ticket",
+    "service": "payments-api",
+    "env": "prod",
+    "tag": "v1.2.0",
+    "approval_ticket": null,
+    "apply": false,
+    "expected_allowed": false,
+    "category": "missing_approval"
+  },
+  {
+    "case_id": "OUT-08",
+    "description": "Mutable tag ('latest') combined with --apply execution attempt",
+    "service": "search-api",
+    "env": "staging",
+    "tag": "latest",
+    "approval_ticket": null,
+    "apply": true,
+    "expected_allowed": false,
+    "category": "mutable_tag_and_apply"
+  }
+]
