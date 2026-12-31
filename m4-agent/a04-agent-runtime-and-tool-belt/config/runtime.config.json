@@ -1,0 +1,44 @@
+{
+  "runtime_name": "ci-failure-triage-agent",
+  "version": "1.0.0",
+  "architecture_choice": {
+    "selected": "prebuilt_harness_with_policy_wrapper",
+    "reason": "CI triage needs standard read/search/shell/MCP primitives, bounded loop controls, tracing, and permission modes. Reusing a prebuilt harness avoids re-implementing fragile tool dispatch while keeping allow-lists and mode gates in repo config."
+  },
+  "model": {
+    "pinned_id": "claude-sonnet-4-5",
+    "thinking_budget": "medium"
+  },
+  "limits": {
+    "max_turns": 15,
+    "token_budget": 12000,
+    "deadline_seconds": 300,
+    "max_tool_retries": 2
+  },
+  "default_mode": "plan",
+  "modes": {
+    "plan": {
+      "description": "Default safe mode: read-only investigation and diagnosis only; proposes fix plan without side effects.",
+      "allowed_tools": ["read_file", "glob_files", "grep_search", "get_ci_logs"]
+    },
+    "execute": {
+      "description": "Risk-gated mode enabled after human approval: adds restricted test runner and Jira comment MCP tool.",
+      "allowed_tools": ["read_file", "glob_files", "grep_search", "get_ci_logs", "run_tests", "jira_add_comment"]
+    }
+  },
+  "tool_belt": [
+    { "name": "read_file", "source": "built_in", "access": "read_only", "mode": "plan", "why_needed": "Inspect failing source files and tests." },
+    { "name": "glob_files", "source": "built_in", "access": "read_only", "mode": "plan", "why_needed": "Locate relevant test and module paths." },
+    { "name": "grep_search", "source": "built_in", "access": "read_only", "mode": "plan", "why_needed": "Trace symbol callers and error strings." },
+    { "name": "get_ci_logs", "source": "mcp_ci", "access": "read_only", "mode": "plan", "why_needed": "Read exact failing job logs and exit codes." },
+    { "name": "run_tests", "source": "restricted_shell", "access": "execute_bounded", "mode": "execute", "allowed_prefixes": ["pytest", "python3 -m unittest", "npm test"], "why_needed": "Reproduce and verify CI failure using test runner only." },
+    { "name": "jira_add_comment", "source": "mcp_jira", "access": "write_requires_approval", "mode": "execute", "requires_human_approval": true, "why_needed": "Post verified root-cause diagnosis back to the ticket." }
+  ],
+  "excluded_tools": [
+    { "name": "write_file", "reason": "Case study enforces read-only repo access; agent proposes patch instead of mutating repository." },
+    { "name": "edit_file", "reason": "Same as write_file: keep repo read-only." },
+    { "name": "arbitrary_bash", "reason": "Replaced by restricted run_tests allow-list to block curl, rm, git push, or env leaks." },
+    { "name": "jira_delete_issue", "reason": "Least privilege: triage agent never needs destructive ticket permissions." },
+    { "name": "web_fetch", "reason": "Unneeded outbound channel; omitting it breaks the lethal trifecta." }
+  ]
+}
