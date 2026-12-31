@@ -28,6 +28,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [A03 — Agent evaluation](./m4-agent/a03-agent-evaluation/README.md): Bộ 6 nhiệm vụ (`k=3`), grader tất định tách riêng task success vs safety, báo cáo `pass@3` vs `pass^3` (chặn auto-merge PR) và 4 unit tests.
 - [A04 — Agent runtime & tool belt](./m4-agent/a04-agent-runtime-and-tool-belt/README.md): Cấu hình runtime mặc định `plan` mode chỉ đọc, tool belt tối thiểu cho CI-failure agent, restricted test-runner shell, lý do chọn harness và 5 unit tests.
 - [A05 — Context engineering & memory](./m4-agent/a05-context-engineering-and-memory/README.md): Compaction ngưỡng 75% (giảm 97.8% token: `6860` → `153`), xóa stale tool results, `NOTES.md`/`progress.md`, scoped memory store chặn secret và 4 unit tests.
+- [A06 — Guardrails: hooks, permissions & HITL](./m4-agent/a06-guardrails-hooks-hitl/README.md): Lifecycle hooks `PreToolUse` + `Stop` (`deny > ask > allow`, chặn `rm -rf`, `kubectl delete` ngoài `qa`, áp dụng cả subagent, HITL), log chạy thật và 6 unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -52,5 +53,6 @@ m4-agent/
 ├── a02-planning-and-state/
 ├── a03-agent-evaluation/
 ├── a04-agent-runtime-and-tool-belt/
-└── a05-context-engineering-and-memory/
+├── a05-context-engineering-and-memory/
+└── a06-guardrails-hooks-hitl/
 ```

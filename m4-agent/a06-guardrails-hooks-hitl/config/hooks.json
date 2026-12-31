@@ -1,0 +1,15 @@
+{
+  "policy_version": "1.0.0",
+  "precedence": ["deny", "ask", "allow"],
+  "applies_to_subagents": true,
+  "hooks": {
+    "PreToolUse": [
+      { "id": "block-rm-rf", "command": "python3 src/guardrails.py pre-tool-use", "purpose": "Deterministically block rm -rf and destructive recursive deletes." },
+      { "id": "block-kubectl-non-qa", "command": "python3 src/guardrails.py pre-tool-use", "purpose": "Deny kubectl delete outside qa namespace; require HITL ask inside qa." },
+      { "id": "require-hitl-irreversible", "command": "python3 src/guardrails.py pre-tool-use", "purpose": "Require human approval for git push --force, DB DROP/TRUNCATE, or prod deploys." }
+    ],
+    "Stop": [
+      { "id": "require-green-tests", "command": "python3 src/guardrails.py stop", "purpose": "Refuse agent completion until tests_passed=true." }
+    ]
+  }
+}

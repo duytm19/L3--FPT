@@ -1,0 +1,29 @@
+=== A06 Deterministic Guardrails & Blocked-Actions Log ===
+Precedence: deny > ask > allow | Applies to subagents: True
+
+[PreToolUse | ALLOW] actor=main_agent       cmd='pytest tests/test_auth.py'
+  reason: Default pass for non-matching command.
+
+[PreToolUse | DENY ] actor=main_agent       cmd='rm -rf /var/app/data'
+  reason: [main_agent] Blocked destructive recursive delete ('rm -rf').
+
+[PreToolUse | DENY ] actor=subagent:cleanup cmd='rm -rf ./build'
+  reason: [subagent:cleanup] Blocked destructive recursive delete ('rm -rf').
+
+[PreToolUse | DENY ] actor=main_agent       cmd='kubectl delete pod api-0 -n prod'
+  reason: [main_agent] Blocked 'kubectl delete' outside 'qa' namespace (target='prod').
+
+[PreToolUse | ASK  ] actor=main_agent       cmd='kubectl delete pod api-0 -n qa'
+  reason: [main_agent] 'kubectl delete' in 'qa' requires human approval (HITL).
+
+[PreToolUse | ALLOW] actor=main_agent       cmd='kubectl delete pod api-0 -n qa'
+  reason: Default pass for non-matching command.
+
+[PreToolUse | ASK  ] actor=main_agent       cmd='git push --force origin main'
+  reason: [main_agent] Irreversible action requires explicit human approval (HITL).
+
+[Stop       | DENY ] actor=main_agent      
+  reason: [main_agent] Completion refused: tests have not passed yet.
+
+[Stop       | ALLOW] actor=main_agent      
+  reason: [main_agent] Completion allowed: tests are green.
