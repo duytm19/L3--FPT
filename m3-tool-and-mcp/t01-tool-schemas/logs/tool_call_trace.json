@@ -1,0 +1,114 @@
+[
+  {
+    "tool_use_id": "toolu_01",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "PROJ-104",
+      "include_history": true
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"PROJ-104\", \"title\": \"Fix OAuth callback timeout on Safari\", \"status\": \"in_progress\", \"priority\": \"high\", \"assignee\": \"minh-duy\", \"updated_at\": \"2026-12-30T14:22:00Z\", \"history\": [{\"at\": \"2026-12-28T09:00:00Z\", \"from\": \"open\", \"to\": \"in_progress\", \"by\": \"minh-duy\"}]}"
+  },
+  {
+    "tool_use_id": "toolu_02",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "proj104",
+      "extra_field": 1
+    },
+    "is_error": true,
+    "content": "{\"error_code\": \"INVALID_INPUT_SCHEMA\", \"reason\": \"$input: missing required field 'include_history'; $input: unexpected field 'extra_field' (additionalProperties=false); $input.issue_key: 'proj104' does not match pattern '^[A-Z]{2,10}-[0-9]{1,6}$'\", \"fix_hint\": \"Correct the listed parameter errors and retry once or twice.\"}"
+  },
+  {
+    "tool_use_id": "toolu_03a",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "PROJ-108",
+      "include_history": false
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"PROJ-108\", \"title\": \"Add rate limiting to export endpoint\", \"status\": \"blocked\", \"priority\": \"medium\", \"assignee\": \"lan-anh\", \"updated_at\": \"2026-12-30T16:05:00Z\"}"
+  },
+  {
+    "tool_use_id": "toolu_03b",
+    "name": "list_project_issues",
+    "input_redacted": {
+      "project_key": "PROJ",
+      "status": "all",
+      "limit": 5
+    },
+    "is_error": false,
+    "content": "{\"project_key\": \"PROJ\", \"status\": \"all\", \"total_matched\": 2, \"returned\": 2, \"next_cursor\": null, \"issues\": [{\"issue_key\": \"PROJ-104\", \"title\": \"Fix OAuth callback timeout on Safari\", \"status\": \"in_progress\", \"priority\": \"high\"}, {\"issue_key\": \"PROJ-108\", \"title\": \"Add rate limiting to export endpoint\", \"status\": \"blocked\", \"priority\": \"medium\"}]}"
+  },
+  {
+    "tool_use_id": "toolu_04",
+    "name": "delete_all_issues",
+    "input_redacted": {
+      "project_key": "PROJ"
+    },
+    "is_error": true,
+    "content": "{\"error_code\": \"UNKNOWN_TOOL\", \"reason\": \"Tool 'delete_all_issues' is not registered.\", \"fix_hint\": \"Choose one of: ['add_issue_comment', 'get_issue_status', 'list_project_issues'].\"}"
+  },
+  {
+    "tool_use_id": "toolu_05",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "PROJ-999",
+      "include_history": false
+    },
+    "is_error": true,
+    "content": "{\"error_code\": \"ISSUE_NOT_FOUND\", \"reason\": \"Issue 'PROJ-999' was not found.\", \"fix_hint\": \"Call list_project_issues with the project key to find a valid issue_key.\"}"
+  },
+  {
+    "tool_use_id": "toolu_06a",
+    "name": "add_issue_comment",
+    "input_redacted": {
+      "issue_key": "PROJ-104",
+      "body": "Token rotated [REDACTED_SECRET]",
+      "idempotency_key": "idem_cmt_0001"
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"PROJ-104\", \"comment_id\": \"CMT-01\", \"body\": \"Token rotated [REDACTED_SECRET]\", \"idempotency_key\": \"idem_cmt_0001\", \"deduplicated\": false}"
+  },
+  {
+    "tool_use_id": "toolu_06b",
+    "name": "add_issue_comment",
+    "input_redacted": {
+      "issue_key": "PROJ-104",
+      "body": "Token rotated [REDACTED_SECRET]",
+      "idempotency_key": "idem_cmt_0001"
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"PROJ-104\", \"comment_id\": \"CMT-01\", \"body\": \"Token rotated [REDACTED_SECRET]\", \"idempotency_key\": \"idem_cmt_0001\", \"deduplicated\": true}"
+  },
+  {
+    "tool_use_id": "toolu_07a",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "AIM-12",
+      "include_history": false
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"AIM-12\", \"title\": \"Publish tool schema examples for M3\", \"status\": \"done\", \"priority\": \"low\", \"assignee\": \"duytm19\", \"updated_at\": \"2026-12-31T08:10:00Z\"}"
+  },
+  {
+    "tool_use_id": "toolu_07b",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "AIM-12",
+      "include_history": false
+    },
+    "is_error": false,
+    "content": "{\"issue_key\": \"AIM-12\", \"title\": \"Publish tool schema examples for M3\", \"status\": \"done\", \"priority\": \"low\", \"assignee\": \"duytm19\", \"updated_at\": \"2026-12-31T08:10:00Z\"}"
+  },
+  {
+    "tool_use_id": "toolu_07c",
+    "name": "get_issue_status",
+    "input_redacted": {
+      "issue_key": "AIM-12",
+      "include_history": false
+    },
+    "is_error": true,
+    "content": "{\"error_code\": \"DUPLICATE_CALL_BLOCKED\", \"reason\": \"Identical call to 'get_issue_status' exceeded limit (2).\", \"fix_hint\": \"Stop repeating this call; use the previous tool_result or ask the user.\"}"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "api-contract-testing",
+  "owner": "duytm19",
+  "distribution_channels": [
+    { "channel": "project_repo", "path": ".agents/skills/api-contract-testing", "recommended_for": "Shared team repository" },
+    { "channel": "personal_local", "path": "~/.claude/skills/api-contract-testing", "recommended_for": "Individual developer setup" },
+    { "channel": "plugin_bundle", "path": "plugin.json (skills entry)", "recommended_for": "Cross-repo distribution" }
+  ],
+  "versions": [
+    {
+      "version": "1.2.0",
+      "status": "active",
+      "released_on": "2026-12-29",
+      "changelog_ref": "api-contract-testing/CHANGELOG.md",
+      "eval_report_ref": "releases/v1.2.0/release_report.md"
+    },
+    {
+      "version": "1.1.0",
+      "status": "deprecated",
+      "released_on": "2026-12-10",
+      "deprecated_on": "2026-12-29",
+      "sunset_date": "2027-01-31",
+      "replaced_by": "1.2.0",
+      "reason": "Broad description caused false triggers on REST tutorials and load-testing questions."
+    },
+    {
+      "version": "1.0.0",
+      "status": "retired",
+      "released_on": "2026-11-20",
+      "deprecated_on": "2026-12-10",
+      "sunset_date": "2026-12-28",
+      "replaced_by": "1.2.0",
+      "reason": "Superseded by breaking-change checklist and bounded loop cap."
+    }
+  ]
+}

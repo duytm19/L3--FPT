@@ -1,0 +1,28 @@
+{
+  "release_version": "1.2.0",
+  "previous_version": "1.1.0",
+  "runner_mode": "illustrative_offline_snapshot",
+  "notes": "20-prompt labelled trigger release evaluation comparing v1.1.0 (before description tightening) vs v1.2.0 (after). Offline illustrative snapshot because local env has no live LLM API key.",
+  "prompts": [
+    { "id": "REL-01", "prompt": "Check if GET /orders response matches openapi.yaml.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-02", "prompt": "Diff openapi-v1.yaml and openapi-v2.yaml for breaking changes.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-03", "prompt": "Run contract verification against payments-openapi.json.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-04", "prompt": "Validate our AsyncAPI event payload against events.yaml.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-05", "prompt": "Are any required fields missing between our mock JSON and OpenAPI 3.1 spec?", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-06", "prompt": "Check HTTP status code mismatches in auth-api.yaml before release.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-07", "prompt": "Verify enum narrowing in user-profile.openapi.json is flagged as breaking.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-08", "prompt": "Review contract compatibility between checkout v2 and checkout v3 OpenAPI specs.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-09", "prompt": "Audit this response JSON against our Swagger/OpenAPI 3.0 definition.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-10", "prompt": "Kiểm tra xem response mẫu có khớp contract openapi.yaml không.", "should_trigger": true, "v1_1_pred": true, "v1_2_pred": true },
+    { "id": "REL-11", "prompt": "Explain REST API design best practices for beginners.", "should_trigger": false, "v1_1_pred": true, "v1_2_pred": false },
+    { "id": "REL-12", "prompt": "What is the difference between PUT and PATCH in HTTP?", "should_trigger": false, "v1_1_pred": true, "v1_2_pred": false },
+    { "id": "REL-13", "prompt": "Review my JMeter .jmx thread group pacing settings.", "should_trigger": false, "v1_1_pred": true, "v1_2_pred": false },
+    { "id": "REL-14", "prompt": "Write a k6 JavaScript load test for checkout.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-15", "prompt": "Fix the Tailwind spacing on the login button component.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-16", "prompt": "Summarize yesterday's API outage postmortem.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-17", "prompt": "Draft a SQL migration adding an index to orders.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-18", "prompt": "Explain load testing concepts like soak vs spike testing.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-19", "prompt": "Review my Python git diff for security issues.", "should_trigger": false, "v1_1_pred": false, "v1_2_pred": false },
+    { "id": "REL-20", "prompt": "Write a tutorial comparing GraphQL and REST APIs.", "should_trigger": false, "v1_1_pred": true, "v1_2_pred": false }
+  ]
+}

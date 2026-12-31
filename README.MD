@@ -15,8 +15,10 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [S04 — Description & trigger engineering](./m2-skill/s04-description-and-trigger-engineering/README.md): Skill `jmeter-plan-review/` tinh chỉnh mô tả `v1` → `v2` → `v3` cùng 2 sibling skill, ma trận 24 prompt có nhãn và bảng kết quả kích hoạt/im lặng.
 - [S05 — Skill runtime: tools, scripts & permissions](./m2-skill/s05-skill-runtime-tools-scripts-permissions/README.md): Skill `db-migration-safe/` phân tầng mức tự do High/Medium/Low, bảng quyền + `permissions.manifest.json`, AST permission auditor chạy thật và unit tests.
 - [S06 — Skill instructions: workflows & feedback loops](./m2-skill/s06-skill-instructions-workflows-feedback-loops/README.md): Skill `test-case-generator/` có checklist 5 bước, validator deterministic, vòng sửa lỗi giới hạn 3 vòng kèm log chạy thật và test suite đã render.
+- [S07 — Skill distribution & lifecycle](./m2-skill/s07-skill-distribution-and-lifecycle/README.md): Quản trị `api-contract-testing` `v1.2.0` (`CHANGELOG.md`, `DEPRECATION.md`, `CODEOWNERS`, registry vòng đời, `release_gate.py`, nội dung PR mẫu) và deprecate `v1.1.0`.
 
 ### Module 3 · Tool Calling, MCP (`m3-tool-and-mcp/`)
+- [T01 — Tool schemas](./m3-tool-and-mcp/t01-tool-schemas/README.md): 3 tool schema strict (`get_issue_status`, `list_project_issues`, `add_issue_comment`), host harness validate trước khi chạy, `is_error` kèm `fix_hint`, batch song song, `idempotency_key`, secret redaction, loop guard và log chạy thật.
 - [T02 — MCP architecture](./m3-tool-and-mcp/t02-mcp-architecture/README.md): MCP server thật `issue-search-mcp` qua JSON-RPC 2.0 (`stdio`), đủ 3 primitives (`tools`, `resources`, `prompts`), client demo, `mcp_config.example.json` và 6 integration tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
@@ -31,7 +33,9 @@ m2-skill/
 ├── s03-skill-testing-and-safety/
 ├── s04-description-and-trigger-engineering/
 ├── s05-skill-runtime-tools-scripts-permissions/
-└── s06-skill-instructions-workflows-feedback-loops/
+├── s06-skill-instructions-workflows-feedback-loops/
+└── s07-skill-distribution-and-lifecycle/
 m3-tool-and-mcp/
+├── t01-tool-schemas/
 └── t02-mcp-architecture/
 ```

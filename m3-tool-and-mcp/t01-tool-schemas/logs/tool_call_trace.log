@@ -1,0 +1,29 @@
+=== T01 Tool Schemas Live Execution Trace ===
+
+[1. Valid single call (case study: get_issue_status)]
+  tool_use_id=toolu_01 | is_error=false | {"issue_key": "PROJ-104", "title": "Fix OAuth callback timeout on Safari", "status": "in_progress", "priority": "high", "assignee": "minh-duy", "updated_at": "2026-12-30T14:22:00Z", "history": [{"at": "2026-12-28T09:00:00Z", "from": "open", "to": "in_progress", "by": "minh-duy"}]}
+
+[2. Invalid schema input -> is_error with actionable reason]
+  tool_use_id=toolu_02 | is_error=true  | {"error_code": "INVALID_INPUT_SCHEMA", "reason": "$input: missing required field 'include_history'; $input: unexpected field 'extra_field' (additionalProperties=false); $input.issue_key: 'proj104' does not match pattern '^[A-Z]{2,10}-[0-9]{1,6}$'", "fix_hint": "Correct the listed parameter errors and retry once or twice."}
+
+[3. Self-corrected parallel batch (both tool_results returned together)]
+  tool_use_id=toolu_03a | is_error=false | {"issue_key": "PROJ-108", "title": "Add rate limiting to export endpoint", "status": "blocked", "priority": "medium", "assignee": "lan-anh", "updated_at": "2026-12-30T16:05:00Z"}
+  tool_use_id=toolu_03b | is_error=false | {"project_key": "PROJ", "status": "all", "total_matched": 2, "returned": 2, "next_cursor": null, "issues": [{"issue_key": "PROJ-104", "title": "Fix OAuth callback timeout on Safari", "status": "in_progress", "priority": "high"}, {"issue_key": "PROJ-108", "title": "Add rate limiting to export endpoint", "status": "blocked", "priority": "medium"}]}
+
+[4. Unknown tool call -> is_error]
+  tool_use_id=toolu_04 | is_error=true  | {"error_code": "UNKNOWN_TOOL", "reason": "Tool 'delete_all_issues' is not registered.", "fix_hint": "Choose one of: ['add_issue_comment', 'get_issue_status', 'list_project_issues']."}
+
+[5. Non-existent issue -> is_error with recovery hint]
+  tool_use_id=toolu_05 | is_error=true  | {"error_code": "ISSUE_NOT_FOUND", "reason": "Issue 'PROJ-999' was not found.", "fix_hint": "Call list_project_issues with the project key to find a valid issue_key."}
+
+[6. Idempotent write + secret redaction (no token leaks into trace)]
+  tool_use_id=toolu_06a | is_error=false | {"issue_key": "PROJ-104", "comment_id": "CMT-01", "body": "Token rotated [REDACTED_SECRET]", "idempotency_key": "idem_cmt_0001", "deduplicated": false}
+  tool_use_id=toolu_06b | is_error=false | {"issue_key": "PROJ-104", "comment_id": "CMT-01", "body": "Token rotated [REDACTED_SECRET]", "idempotency_key": "idem_cmt_0001", "deduplicated": true}
+
+[7. Infinite-loop guard (3rd identical call blocked)]
+  tool_use_id=toolu_07a | is_error=false | {"issue_key": "AIM-12", "title": "Publish tool schema examples for M3", "status": "done", "priority": "low", "assignee": "duytm19", "updated_at": "2026-12-31T08:10:00Z"}
+  tool_use_id=toolu_07b | is_error=false | {"issue_key": "AIM-12", "title": "Publish tool schema examples for M3", "status": "done", "priority": "low", "assignee": "duytm19", "updated_at": "2026-12-31T08:10:00Z"}
+  tool_use_id=toolu_07c | is_error=true  | {"error_code": "DUPLICATE_CALL_BLOCKED", "reason": "Identical call to 'get_issue_status' exceeded limit (2).", "fix_hint": "Stop repeating this call; use the previous tool_result or ask the user."}
+
+Tool selection eval schema check: 8/8 valid
+Secret leak check in trace: PASS (0 leaked)
