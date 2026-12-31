@@ -32,6 +32,3 @@ python3 m4-agent/a08-observability-and-failure-modes/src/observability.py --writ
 python3 -m unittest discover -s m4-agent/a08-observability-and-failure-modes/tests -v
 ```
 
-## 4. Gợi ý nội dung điền ô "Bạn đã làm thế nào" khi nộp bài
-
-> Mình chuẩn hóa schema trace (`trace_id`, `model_id`, `prompt_version`, `spans`, `tool`, `tokens`, `latency_ms`, `stop_reason`) cho 5 lần chạy tại `traces/sample_traces.json`. Script `src/observability.py` kiểm tra tính đầy đủ của trace, gom nhóm 4 loại lỗi (`loop_no_progress`, `hallucinated_tool_or_arg`, `permission_denial`, `budget_exhaustion`), phát cảnh báo loop/budget, và **tự động chuyển mỗi loại lỗi thành 1 ca regression eval** tại `evals/derived_regression_cases.json`. Báo cáo tổng hợp ở `traces/failure_report.md` và 4/4 unit tests pass.
