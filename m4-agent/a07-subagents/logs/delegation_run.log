@@ -1,0 +1,27 @@
+=== A07 Subagent Delegation & Isolated Context Log ===
+Parallel batch (independent subtasks): ['log-investigator', 'test-verifier'] | max_depth=1
+
+[Subagent 1: log-investigator -> condensed summary]
+{
+  "subagent": "log-investigator",
+  "isolated_tokens_consumed": 6044,
+  "lines_scanned": 402,
+  "error_count": 2,
+  "root_cause": "RedisConnectionTimeout (5000ms) on rate_limit:export caused HTTP 503 on /api/reports/export.",
+  "evidence_line": "2026-12-31T08:06:41Z ERROR worker=api-2 RedisConnectionTimeout after 5000ms on key rate_limit:export",
+  "confidence": "high"
+}
+
+[Subagent 2: test-verifier -> condensed summary]
+{
+  "subagent": "test-verifier",
+  "passed": 17,
+  "failed": 1,
+  "failed_tests": [
+    "tests/test_export.py::test_rate_limit_fallback"
+  ],
+  "status": "FAILED"
+}
+
+Main-context token protection: raw_log=6044 tokens -> returned_summary=90 tokens (-98.5%)
+Verification: PASS (all required summary fields present; no full transcript leaked into main agent)

@@ -29,6 +29,8 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [A04 — Agent runtime & tool belt](./m4-agent/a04-agent-runtime-and-tool-belt/README.md): Cấu hình runtime mặc định `plan` mode chỉ đọc, tool belt tối thiểu cho CI-failure agent, restricted test-runner shell, lý do chọn harness và 5 unit tests.
 - [A05 — Context engineering & memory](./m4-agent/a05-context-engineering-and-memory/README.md): Compaction ngưỡng 75% (giảm 97.8% token: `6860` → `153`), xóa stale tool results, `NOTES.md`/`progress.md`, scoped memory store chặn secret và 4 unit tests.
 - [A06 — Guardrails: hooks, permissions & HITL](./m4-agent/a06-guardrails-hooks-hitl/README.md): Lifecycle hooks `PreToolUse` + `Stop` (`deny > ask > allow`, chặn `rm -rf`, `kubectl delete` ngoài `qa`, áp dụng cả subagent, HITL), log chạy thật và 6 unit tests.
+- [A07 — Subagents](./m4-agent/a07-subagents/README.md): 2 subagent cô lập context (`log-investigator`, `test-verifier`, `max_depth=1`), orchestrator chạy song song độc lập trả tóm tắt gọn và 4 unit tests.
+- [A08 — Observability & failure modes](./m4-agent/a08-observability-and-failure-modes/README.md): 5 trace chuẩn (`trace_id`, spans, tokens, latency, `stop_reason`), phân loại 4 failure class kèm alert và tự sinh regression eval cases.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -54,5 +56,7 @@ m4-agent/
 ├── a03-agent-evaluation/
 ├── a04-agent-runtime-and-tool-belt/
 ├── a05-context-engineering-and-memory/
-└── a06-guardrails-hooks-hitl/
+├── a06-guardrails-hooks-hitl/
+├── a07-subagents/
+└── a08-observability-and-failure-modes/
 ```

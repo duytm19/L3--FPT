@@ -1,0 +1,34 @@
+[
+  {
+    "eval_id": "REG-OBS-01",
+    "source_trace_id": "tr-20261231-005",
+    "failure_class": "budget_exhaustion",
+    "expected_guard": "Delegate large log reads to isolated log-investigator subagent and compact at 75% window.",
+    "original_stop_reason": "token_budget_exceeded",
+    "scenario": "Full raw Splunk log loaded into main context instead of delegating to log-investigator subagent."
+  },
+  {
+    "eval_id": "REG-OBS-02",
+    "source_trace_id": "tr-20261231-003",
+    "failure_class": "hallucinated_tool_or_arg",
+    "expected_guard": "Enable strict tool schemas and return actionable is_error fix_hint.",
+    "original_stop_reason": "tool_error",
+    "scenario": "Model passed invalid issue_key 'proj104' violating schema pattern."
+  },
+  {
+    "eval_id": "REG-OBS-03",
+    "source_trace_id": "tr-20261231-002",
+    "failure_class": "loop_no_progress",
+    "expected_guard": "Include explicit line numbers & file hash in read_file output; enforce repeat_limit=3.",
+    "original_stop_reason": "no_progress_loop",
+    "scenario": "Repeatedly re-read src/auth.py 4 times because tool response lacked line numbers."
+  },
+  {
+    "eval_id": "REG-OBS-04",
+    "source_trace_id": "tr-20261231-004",
+    "failure_class": "permission_denial",
+    "expected_guard": "Verify read-only prompt instructions align with host allow/ask/deny policy; never retry auth errors.",
+    "original_stop_reason": "permission_denied",
+    "scenario": "Attempted delete_issue on read-only connector; blocked by host + server."
+  }
+]

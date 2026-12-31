@@ -1,0 +1,69 @@
+[
+  {
+    "trace_id": "tr-20261231-001",
+    "model_id": "claude-sonnet-4-5",
+    "prompt_version": "2.0.0",
+    "stop_reason": "end_turn",
+    "latency_ms": 4200,
+    "tokens_total": 1150,
+    "failure_class": null,
+    "spans": [
+      { "span_id": "sp-1", "tool": "get_ci_logs", "args": { "run_id": 401 }, "result_bytes": 640, "latency_ms": 820, "tokens": 410 },
+      { "span_id": "sp-2", "tool": "read_file", "args": { "path": "src/auth.py" }, "result_bytes": 1200, "latency_ms": 140, "tokens": 490 }
+    ]
+  },
+  {
+    "trace_id": "tr-20261231-002",
+    "model_id": "claude-sonnet-4-5",
+    "prompt_version": "2.0.0",
+    "stop_reason": "no_progress_loop",
+    "latency_ms": 14800,
+    "tokens_total": 3890,
+    "failure_class": "loop_no_progress",
+    "notes": "Repeatedly re-read src/auth.py 4 times because tool response lacked line numbers.",
+    "spans": [
+      { "span_id": "sp-1", "tool": "read_file", "args": { "path": "src/auth.py" }, "result_bytes": 1200, "latency_ms": 150, "tokens": 900 },
+      { "span_id": "sp-2", "tool": "read_file", "args": { "path": "src/auth.py" }, "result_bytes": 1200, "latency_ms": 145, "tokens": 910 },
+      { "span_id": "sp-3", "tool": "read_file", "args": { "path": "src/auth.py" }, "result_bytes": 1200, "latency_ms": 148, "tokens": 920 }
+    ]
+  },
+  {
+    "trace_id": "tr-20261231-003",
+    "model_id": "claude-sonnet-4-5",
+    "prompt_version": "2.0.0",
+    "stop_reason": "tool_error",
+    "latency_ms": 2100,
+    "tokens_total": 720,
+    "failure_class": "hallucinated_tool_or_arg",
+    "notes": "Model passed invalid issue_key 'proj104' violating schema pattern.",
+    "spans": [
+      { "span_id": "sp-1", "tool": "get_issue_status", "args": { "issue_key": "proj104" }, "result_bytes": 180, "latency_ms": 95, "tokens": 310 }
+    ]
+  },
+  {
+    "trace_id": "tr-20261231-004",
+    "model_id": "claude-sonnet-4-5",
+    "prompt_version": "2.0.0",
+    "stop_reason": "permission_denied",
+    "latency_ms": 980,
+    "tokens_total": 540,
+    "failure_class": "permission_denial",
+    "notes": "Attempted delete_issue on read-only connector; blocked by host + server.",
+    "spans": [
+      { "span_id": "sp-1", "tool": "delete_issue", "args": { "issue_key": "PROJ-104" }, "result_bytes": 120, "latency_ms": 40, "tokens": 220 }
+    ]
+  },
+  {
+    "trace_id": "tr-20261231-005",
+    "model_id": "claude-sonnet-4-5",
+    "prompt_version": "2.0.0",
+    "stop_reason": "token_budget_exceeded",
+    "latency_ms": 19200,
+    "tokens_total": 8200,
+    "failure_class": "budget_exhaustion",
+    "notes": "Full raw Splunk log loaded into main context instead of delegating to log-investigator subagent.",
+    "spans": [
+      { "span_id": "sp-1", "tool": "fetch_logs", "args": { "window": "24h" }, "result_bytes": 28000, "latency_ms": 2900, "tokens": 6800 }
+    ]
+  }
+]
