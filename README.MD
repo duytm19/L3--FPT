@@ -35,6 +35,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 ### Module 5 · Multi-agent (`m5-multi-agent/`)
 - [M01 — Agent multiplexing](./m5-multi-agent/m01-agent-multiplexing/README.md): 3 phiên agent song song (Tests, Docs, API Review), branch/worktree riêng, kiểm chứng 0 file overlap và báo cáo gộp.
 - [M02 — Delegation contracts](./m5-multi-agent/m02-delegation-contracts/README.md): Hợp đồng giao việc cho `security-reviewer` và `performance-reviewer` (`scope`, `out_of_scope`, `budget`, `evidence_ref`, cấm re-delegation) và 3 unit tests.
+- [M03 — Result reconciliation](./m5-multi-agent/m03-result-reconciliation/README.md): Hòa giải 3 loại xung đột (`semantic`, `factual_disagreement`, `textual_merge`) dựa trên test/evidence/human decision, nhật ký quyết định và 4 unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -65,5 +66,6 @@ m4-agent/
 └── a08-observability-and-failure-modes/
 m5-multi-agent/
 ├── m01-agent-multiplexing/
-└── m02-delegation-contracts/
+├── m02-delegation-contracts/
+└── m03-result-reconciliation/
 ```

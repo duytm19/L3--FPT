@@ -1,0 +1,62 @@
+[
+  {
+    "conflict_id": "CONF-01",
+    "conflict_type": "semantic",
+    "topic": "Orders API cancellation endpoint contract",
+    "proposal_a": {
+      "worker": "worker-api-a",
+      "claim": "Return HTTP 200 with {status: 'cancelled'} and silently ignore already-shipped orders.",
+      "evidence_quality": "medium",
+      "evidence_ref": "docs/draft-a.md:14",
+      "shared_tests_pass": false
+    },
+    "proposal_b": {
+      "worker": "worker-api-b",
+      "claim": "Return HTTP 409 Conflict with error code ORDER_ALREADY_SHIPPED when cancelling a shipped order.",
+      "evidence_quality": "high",
+      "evidence_ref": "tests/test_orders_contract.py:32",
+      "shared_tests_pass": true
+    },
+    "integration_owner": "duytm19"
+  },
+  {
+    "conflict_id": "CONF-02",
+    "conflict_type": "factual_disagreement",
+    "topic": "Retry timeout threshold for payment webhook",
+    "proposal_a": {
+      "worker": "worker-sec",
+      "claim": "Timeout should be 5 seconds per internal SLA v2.",
+      "evidence_quality": "high",
+      "evidence_ref": "docs/sla-v2.md:8",
+      "shared_tests_pass": null
+    },
+    "proposal_b": {
+      "worker": "worker-perf",
+      "claim": "Timeout should be 30 seconds to tolerate gateway spikes.",
+      "evidence_quality": "high",
+      "evidence_ref": "logs/p99-latency.log:19",
+      "shared_tests_pass": null
+    },
+    "integration_owner": "duytm19"
+  },
+  {
+    "conflict_id": "CONF-03",
+    "conflict_type": "textual_merge",
+    "topic": "OpenAPI description wording for GET /api/orders",
+    "proposal_a": {
+      "worker": "worker-docs-a",
+      "claim": "Lists customer orders with cursor pagination.",
+      "evidence_quality": "high",
+      "evidence_ref": "openapi.yaml:22",
+      "shared_tests_pass": true
+    },
+    "proposal_b": {
+      "worker": "worker-docs-b",
+      "claim": "Returns paginated customer orders filtered by status.",
+      "evidence_quality": "high",
+      "evidence_ref": "openapi.yaml:22",
+      "shared_tests_pass": true
+    },
+    "integration_owner": "duytm19"
+  }
+]
