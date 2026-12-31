@@ -1,0 +1,20 @@
+=== A02 Planning & State: Crash, Fresh-Context Resume & Replan Log ===
+
+--- Phase 1: Initial Run (interrupted before S3) ---
+[START] Initialized fresh run_id=refactor-2026-12-31 with 4 steps
+[DONE] S1 (attempt=1, idem=refactor-2026-12-31:S1): Updated src/utils/date_parser.py and verified check.
+[DONE] S2 (attempt=1, idem=refactor-2026-12-31:S2): Updated src/services/billing.py and verified check.
+[CRASH] Simulated interruption before S3; checkpoint saved.
+Checkpoint saved on disk: status=crashed, completed=['S1', 'S2']
+
+--- Phase 2: Fresh Context Resume from Disk Checkpoint ---
+[RESUME] Loaded checkpoint run_id=refactor-2026-12-31 completed=['S1', 'S2']
+[SKIP] S1 already completed (idempotency_key=refactor-2026-12-31:S1)
+[SKIP] S2 already completed (idempotency_key=refactor-2026-12-31:S2)
+[FAIL] S3 (attempt=1): Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.
+[REPLAN] Updated S3: Replanned after failure (Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.): add explicit legacy format fallback.
+[DONE] S3 (attempt=2, idem=refactor-2026-12-31:S3): Verified src/services/reporting.py, src/utils/date_parser.py against done_when.
+[DONE] S4 (attempt=1, idem=refactor-2026-12-31:S4): Verified tests/test_dates.py against done_when.
+[COMPLETE] All 4 steps finished; side_effect_counts={'refactor-2026-12-31:S1': 1, 'refactor-2026-12-31:S2': 1, 'refactor-2026-12-31:S3': 1, 'refactor-2026-12-31:S4': 1}
+Final status: completed | Completed: ['S1', 'S2', 'S3', 'S4']
+Max side effects per idempotency key: 1 (expected 1)

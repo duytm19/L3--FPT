@@ -1,0 +1,50 @@
+{
+  "phase1_events": [
+    "[START] Initialized fresh run_id=refactor-2026-12-31 with 4 steps",
+    "[DONE] S1 (attempt=1, idem=refactor-2026-12-31:S1): Updated src/utils/date_parser.py and verified check.",
+    "[DONE] S2 (attempt=1, idem=refactor-2026-12-31:S2): Updated src/services/billing.py and verified check.",
+    "[CRASH] Simulated interruption before S3; checkpoint saved."
+  ],
+  "phase2_events": [
+    "[RESUME] Loaded checkpoint run_id=refactor-2026-12-31 completed=['S1', 'S2']",
+    "[SKIP] S1 already completed (idempotency_key=refactor-2026-12-31:S1)",
+    "[SKIP] S2 already completed (idempotency_key=refactor-2026-12-31:S2)",
+    "[FAIL] S3 (attempt=1): Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.",
+    "[REPLAN] Updated S3: Replanned after failure (Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.): add explicit legacy format fallback.",
+    "[DONE] S3 (attempt=2, idem=refactor-2026-12-31:S3): Verified src/services/reporting.py, src/utils/date_parser.py against done_when.",
+    "[DONE] S4 (attempt=1, idem=refactor-2026-12-31:S4): Verified tests/test_dates.py against done_when.",
+    "[COMPLETE] All 4 steps finished; side_effect_counts={'refactor-2026-12-31:S1': 1, 'refactor-2026-12-31:S2': 1, 'refactor-2026-12-31:S3': 1, 'refactor-2026-12-31:S4': 1}"
+  ],
+  "final_state": {
+    "run_id": "refactor-2026-12-31",
+    "goal": "Unify timezone-aware UTC date parsing across billing and reporting services.",
+    "status": "completed",
+    "completed_steps": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "executed_idempotency_keys": [
+      "refactor-2026-12-31:S1",
+      "refactor-2026-12-31:S2",
+      "refactor-2026-12-31:S3",
+      "refactor-2026-12-31:S4"
+    ],
+    "side_effect_counts": {
+      "refactor-2026-12-31:S1": 1,
+      "refactor-2026-12-31:S2": 1,
+      "refactor-2026-12-31:S3": 1,
+      "refactor-2026-12-31:S4": 1
+    },
+    "replan_history": [
+      {
+        "step_id": "S3",
+        "reason": "Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.",
+        "updated_strategy": "ISO UTC and legacy '%d/%m/%Y' timestamps both parse cleanly in reporting.py"
+      }
+    ],
+    "last_step_id": "S4",
+    "compact_context_summary": "All 4 steps completed with zero duplicate side effects."
+  }
+}

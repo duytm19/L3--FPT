@@ -24,6 +24,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 
 ### Module 4 · Agent (`m4-agent/`)
 - [A01 — Agent loop](./m4-agent/a01-agent-loop/README.md): Vòng lặp agent gỡ lỗi CI có giới hạn cứng (`max_turns`, `token_budget`, `deadline_seconds`, repeat/oscillation detector), xử lý tường minh mọi `stop_reason`, completion gate và 10 unit tests.
+- [A02 — Planning & state](./m4-agent/a02-planning-and-state/README.md): Kế hoạch typed (`done_when`), checkpoint nguyên tử (`plan.json`, `checkpoint.json`, `progress.md`), resume idempotent sau khi dừng giữa chừng, replanning khi lỗi và 5 unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -44,5 +45,6 @@ m3-tool-and-mcp/
 ├── t02-mcp-architecture/
 └── t03-mcp-permissions/
 m4-agent/
-└── a01-agent-loop/
+├── a01-agent-loop/
+└── a02-planning-and-state/
 ```

@@ -1,0 +1,32 @@
+{
+  "run_id": "refactor-2026-12-31",
+  "goal": "Unify timezone-aware UTC date parsing across billing and reporting services.",
+  "status": "completed",
+  "completed_steps": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "executed_idempotency_keys": [
+    "refactor-2026-12-31:S1",
+    "refactor-2026-12-31:S2",
+    "refactor-2026-12-31:S3",
+    "refactor-2026-12-31:S4"
+  ],
+  "side_effect_counts": {
+    "refactor-2026-12-31:S1": 1,
+    "refactor-2026-12-31:S2": 1,
+    "refactor-2026-12-31:S3": 1,
+    "refactor-2026-12-31:S4": 1
+  },
+  "replan_history": [
+    {
+      "step_id": "S3",
+      "reason": "Legacy naive timestamp format '%d/%m/%Y' raised ValueError in reporting.py.",
+      "updated_strategy": "ISO UTC and legacy '%d/%m/%Y' timestamps both parse cleanly in reporting.py"
+    }
+  ],
+  "last_step_id": "S4",
+  "compact_context_summary": "All 4 steps completed with zero duplicate side effects."
+}

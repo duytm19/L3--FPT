@@ -1,0 +1,47 @@
+[
+  {
+    "step_id": "S1",
+    "title": "Extract shared DateParser helper",
+    "files": [
+      "src/utils/date_parser.py"
+    ],
+    "done_when": "date_parser.py defines parse_iso_utc() and passes unit check",
+    "status": "completed",
+    "attempts": 1,
+    "note": "Updated src/utils/date_parser.py and verified check."
+  },
+  {
+    "step_id": "S2",
+    "title": "Update billing service to use DateParser",
+    "files": [
+      "src/services/billing.py"
+    ],
+    "done_when": "No direct datetime.strptime calls remain in billing.py",
+    "status": "completed",
+    "attempts": 1,
+    "note": "Updated src/services/billing.py and verified check."
+  },
+  {
+    "step_id": "S3",
+    "title": "Update reporting service to use DateParser",
+    "files": [
+      "src/services/reporting.py",
+      "src/utils/date_parser.py"
+    ],
+    "done_when": "ISO UTC and legacy '%d/%m/%Y' timestamps both parse cleanly in reporting.py",
+    "status": "completed",
+    "attempts": 2,
+    "note": "Verified src/services/reporting.py, src/utils/date_parser.py against done_when."
+  },
+  {
+    "step_id": "S4",
+    "title": "Run full regression tests and finalize handoff note",
+    "files": [
+      "tests/test_dates.py"
+    ],
+    "done_when": "Full test suite exits 0 across billing and reporting",
+    "status": "completed",
+    "attempts": 1,
+    "note": "Verified tests/test_dates.py against done_when."
+  }
+]
