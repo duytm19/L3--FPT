@@ -20,6 +20,7 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 ### Module 3 · Tool Calling, MCP (`m3-tool-and-mcp/`)
 - [T01 — Tool schemas](./m3-tool-and-mcp/t01-tool-schemas/README.md): 3 tool schema strict (`get_issue_status`, `list_project_issues`, `add_issue_comment`), host harness validate trước khi chạy, `is_error` kèm `fix_hint`, batch song song, `idempotency_key`, secret redaction, loop guard và log chạy thật.
 - [T02 — MCP architecture](./m3-tool-and-mcp/t02-mcp-architecture/README.md): MCP server thật `issue-search-mcp` qua JSON-RPC 2.0 (`stdio`), đủ 3 primitives (`tools`, `resources`, `prompts`), client demo, `mcp_config.example.json` và 6 integration tests.
+- [T03 — MCP permissions](./m3-tool-and-mcp/t03-mcp-permissions/README.md): Chính sách `allow`/`ask`/`deny` + OAuth 2.1 scope/audience binding + threat model, defense-in-depth chặn `delete_issue` ở cả Host lẫn Server, redacted audit log và 8 unit tests.
 
 ## Quy ước thư mục cho các bài tiếp theo
 
@@ -37,5 +38,6 @@ m2-skill/
 └── s07-skill-distribution-and-lifecycle/
 m3-tool-and-mcp/
 ├── t01-tool-schemas/
-└── t02-mcp-architecture/
+├── t02-mcp-architecture/
+└── t03-mcp-permissions/
 ```

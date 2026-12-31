@@ -84,6 +84,4 @@ python3 -m unittest discover -s m3-tool-and-mcp/t02-mcp-architecture/tests -v
 - **Cách nâng cao:** dán nội dung `mcp_config.example.json` (dùng đường dẫn tuyệt đối tới `issue_search_mcp_server.py`) vào cấu hình MCP của IDE/client, sau đó nhờ agent gọi `search_issues` rồi chụp lại.
 - Lưu ảnh tại `m3-tool-and-mcp/t02-mcp-architecture/evidence/t02-mcp-call.png` (hoặc đính kèm link ảnh khi nộp).
 
-## 6. Gợi ý nội dung điền ô "Bạn đã làm thế nào" khi nộp bài
 
-> Mình xây dựng MCP server `issue-search-mcp` bằng Python stdlib chạy giao thức JSON-RPC 2.0 qua `stdio` (`src/issue_search_mcp_server.py`), cài đặt đầy đủ cả 3 server primitives: `tools` (`search_issues`, `get_issue` có `isError`), `resources` (`issue://PROJ/summary`, `issue://AIM/summary`), và `prompts` (`triage_issue_report`). Log chẩn đoán tách riêng sang `stderr` để không phá frame `stdout`. Mình kèm client thật (`src/mcp_client_demo.py`) thực hiện handshake `initialize` + `notifications/initialized`, file cấu hình `mcp_config.example.json`, log phiên gọi thật tại `logs/client_session.log`, bảng phân biệt `tools/resources/prompts` và `stdio` vs `Streamable HTTP`. Toàn bộ 6/6 integration tests qua pipe `stdio` thật đều pass.

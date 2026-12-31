@@ -1,0 +1,108 @@
+[
+  {
+    "tool_use_id": "p_01",
+    "subject": "user:duytm19",
+    "tool_name": "get_issue",
+    "arguments_redacted": {
+      "issue_key": "PROJ-104"
+    },
+    "host_decision": "allow",
+    "decision_layer": "server",
+    "is_error": false,
+    "retryable": false,
+    "code": "AUTHORIZED",
+    "message": "Executed 'get_issue' safely in read-only mode.",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_02",
+    "subject": "user:duytm19",
+    "tool_name": "export_issue_report",
+    "arguments_redacted": {
+      "project_key": "PROJ"
+    },
+    "host_decision": "ask_blocked",
+    "decision_layer": "host",
+    "is_error": true,
+    "retryable": false,
+    "code": "HOST_PERMISSION_ASK_REQUIRED",
+    "message": "Host policy requires human approval ('ask') before running 'export_issue_report'.",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_03",
+    "subject": "user:duytm19",
+    "tool_name": "delete_issue",
+    "arguments_redacted": {
+      "issue_key": "PROJ-104",
+      "note": "[REDACTED_TOKEN]"
+    },
+    "host_decision": "deny",
+    "decision_layer": "host",
+    "is_error": true,
+    "retryable": false,
+    "code": "HOST_PERMISSION_DENIED",
+    "message": "Host policy denies 'delete_issue' (default-deny / least privilege).",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_04",
+    "subject": "user:duytm19",
+    "tool_name": "delete_issue",
+    "arguments_redacted": {
+      "issue_key": "PROJ-104"
+    },
+    "host_decision": "bypassed_test",
+    "decision_layer": "server",
+    "is_error": true,
+    "retryable": false,
+    "code": "INSUFFICIENT_SCOPE",
+    "message": "Read-only connector denied 'delete_issue': requires scope 'issues:delete', token has ['issues:read'].",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_05",
+    "subject": "user:duytm19",
+    "tool_name": "get_issue",
+    "arguments_redacted": {
+      "issue_key": "PROJ-104"
+    },
+    "host_decision": "allow",
+    "decision_layer": "server",
+    "is_error": true,
+    "retryable": false,
+    "code": "TOKEN_AUDIENCE_MISMATCH",
+    "message": "Token audience 'https://api.other-service.example' does not match 'mcp://issue-connector.internal'.",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_06",
+    "subject": "user:duytm19",
+    "tool_name": "delete_issue",
+    "arguments_redacted": {
+      "issue_key": "PROJ-104"
+    },
+    "host_decision": "bypassed_test",
+    "decision_layer": "server",
+    "is_error": true,
+    "retryable": false,
+    "code": "TOKEN_PASSTHROUGH_REJECTED",
+    "message": "Server rejects upstream passthrough tokens.",
+    "token_redacted": "[REDACTED_TOKEN]"
+  },
+  {
+    "tool_use_id": "p_07",
+    "subject": "user:duytm19",
+    "tool_name": "wipe_project",
+    "arguments_redacted": {
+      "project_key": "PROJ"
+    },
+    "host_decision": "deny",
+    "decision_layer": "host",
+    "is_error": true,
+    "retryable": false,
+    "code": "HOST_PERMISSION_DENIED",
+    "message": "Host policy denies 'wipe_project' (default-deny / least privilege).",
+    "token_redacted": "[REDACTED_TOKEN]"
+  }
+]

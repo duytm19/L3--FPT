@@ -1,0 +1,27 @@
+{
+  "policy_version": "1.0.0",
+  "connector_id": "mcp://issue-connector.internal",
+  "connector_mode": "read_only",
+  "oauth_profile": "oauth_2_1_pkce_audience_bound",
+  "expected_audience": "mcp://issue-connector.internal",
+  "allow_token_passthrough": false,
+  "retry_on_auth_error": false,
+  "host_rules": {
+    "search_issues": "allow",
+    "get_issue": "allow",
+    "export_issue_report": "ask",
+    "add_issue_comment": "ask",
+    "delete_issue": "deny",
+    "wipe_project": "deny"
+  },
+  "default_host_decision": "deny",
+  "server_required_scopes": {
+    "search_issues": "issues:read",
+    "get_issue": "issues:read",
+    "export_issue_report": "issues:export",
+    "add_issue_comment": "issues:write",
+    "delete_issue": "issues:delete",
+    "wipe_project": "projects:admin"
+  },
+  "granted_token_scopes_readonly": ["issues:read"]
+}

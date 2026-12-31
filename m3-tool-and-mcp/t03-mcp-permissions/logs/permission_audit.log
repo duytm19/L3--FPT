@@ -1,0 +1,32 @@
+=== T03 MCP Permissions & Denied-Call Audit Log ===
+Connector: mcp://issue-connector.internal | Mode: read_only | Retry on auth error: False
+
+[1. Allowed read (get_issue)]
+  id=p_01 | layer=server | is_error=False | retryable=False | code=AUTHORIZED
+  message: Executed 'get_issue' safely in read-only mode.
+
+[2. Host ASK without human approval (export_issue_report)]
+  id=p_02 | layer=host | is_error=True | retryable=False | code=HOST_PERMISSION_ASK_REQUIRED
+  message: Host policy requires human approval ('ask') before running 'export_issue_report'.
+
+[3. Host DENY delete_issue (case study: read-only connector)]
+  id=p_03 | layer=host | is_error=True | retryable=False | code=HOST_PERMISSION_DENIED
+  message: Host policy denies 'delete_issue' (default-deny / least privilege).
+
+[4. Host bypassed -> SERVER STILL DENIES delete_issue (missing scope)]
+  id=p_04 | layer=server | is_error=True | retryable=False | code=INSUFFICIENT_SCOPE
+  message: Read-only connector denied 'delete_issue': requires scope 'issues:delete', token has ['issues:read'].
+
+[5. Wrong token audience rejected (no cross-service reuse)]
+  id=p_05 | layer=server | is_error=True | retryable=False | code=TOKEN_AUDIENCE_MISMATCH
+  message: Token audience 'https://api.other-service.example' does not match 'mcp://issue-connector.internal'.
+
+[6. Token passthrough rejected even with delete scope]
+  id=p_06 | layer=server | is_error=True | retryable=False | code=TOKEN_PASSTHROUGH_REJECTED
+  message: Server rejects upstream passthrough tokens.
+
+[7. Unlisted tool default-denied (wipe_project)]
+  id=p_07 | layer=host | is_error=True | retryable=False | code=HOST_PERMISSION_DENIED
+  message: Host policy denies 'wipe_project' (default-deny / least privilege).
+
+Credential leak check across audit trail: PASS (0 tokens leaked)
