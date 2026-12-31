@@ -1,0 +1,26 @@
+[
+  {
+    "worker_id": "security-reviewer",
+    "objective": "Audit the Orders API for auth, tenant isolation (IDOR), and secret-handling risks.",
+    "scope": ["src/api/orders.py", "src/middleware/auth.py"],
+    "out_of_scope": ["database query tuning", "frontend UI", "editing source files"],
+    "inputs": ["src/api/orders.py", "openapi.yaml"],
+    "allowed_tools": ["read_file", "grep_search"],
+    "output_format": "condensed_findings_json",
+    "effort_budget": { "max_turns": 6, "max_tokens": 3000, "max_seconds": 60 },
+    "stop_condition": "All auth and input-validation paths inspected once, or effort budget reached.",
+    "allow_re_delegation": false
+  },
+  {
+    "worker_id": "performance-reviewer",
+    "objective": "Audit the Orders API for N+1 queries, missing pagination caps, and timeout risks.",
+    "scope": ["src/api/orders.py", "src/repos/order_repo.py"],
+    "out_of_scope": ["auth policy changes", "UI layout", "editing source files"],
+    "inputs": ["src/api/orders.py", "src/repos/order_repo.py"],
+    "allowed_tools": ["read_file", "grep_search"],
+    "output_format": "condensed_findings_json",
+    "effort_budget": { "max_turns": 6, "max_tokens": 3000, "max_seconds": 60 },
+    "stop_condition": "All DB loops, pagination params, and outbound timeouts inspected once, or effort budget reached.",
+    "allow_re_delegation": false
+  }
+]

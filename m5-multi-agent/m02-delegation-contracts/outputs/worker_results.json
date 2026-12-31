@@ -1,0 +1,32 @@
+[
+  {
+    "worker_id": "security-reviewer",
+    "status": "completed",
+    "turns_used": 4,
+    "tokens_used": 1820,
+    "includes_full_transcript": false,
+    "findings": [
+      {
+        "id": "SEC-01",
+        "severity": "P1",
+        "summary": "GET /api/orders/{id} skips org_id ownership verification.",
+        "evidence_ref": "src/api/orders.py:44"
+      }
+    ]
+  },
+  {
+    "worker_id": "performance-reviewer",
+    "status": "completed",
+    "turns_used": 3,
+    "tokens_used": 1490,
+    "includes_full_transcript": false,
+    "findings": [
+      {
+        "id": "PERF-01",
+        "severity": "P2",
+        "summary": "GET /api/orders loads line items in an N+1 loop instead of a single JOIN.",
+        "evidence_ref": "src/repos/order_repo.py:71"
+      }
+    ]
+  }
+]
