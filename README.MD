@@ -17,6 +17,9 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [S06 — Skill instructions: workflows & feedback loops](./m2-skill/s06-skill-instructions-workflows-feedback-loops/README.md): Skill `test-case-generator/` có checklist 5 bước, validator deterministic, vòng sửa lỗi giới hạn 3 vòng kèm log chạy thật và test suite đã render.
 - [S07 — Skill distribution & lifecycle](./m2-skill/s07-skill-distribution-and-lifecycle/README.md): Quản trị `api-contract-testing` `v1.2.0` (`CHANGELOG.md`, `DEPRECATION.md`, `CODEOWNERS`, registry vòng đời, `release_gate.py`, nội dung PR mẫu) và deprecate `v1.1.0`.
 
+### Module 3 · Tool Calling, MCP (`m3-tool-and-mcp/`)
+- [T01 — Tool schemas](./m3-tool-and-mcp/t01-tool-schemas/README.md): 3 tool schema strict (`get_issue_status`, `list_project_issues`, `add_issue_comment`), host harness validate trước khi chạy, `is_error` kèm `fix_hint`, batch song song, `idempotency_key`, secret redaction, loop guard và log chạy thật.
+
 ## Quy ước thư mục cho các bài tiếp theo
 
 ```text
@@ -31,4 +34,6 @@ m2-skill/
 ├── s05-skill-runtime-tools-scripts-permissions/
 ├── s06-skill-instructions-workflows-feedback-loops/
 └── s07-skill-distribution-and-lifecycle/
+m3-tool-and-mcp/
+└── t01-tool-schemas/
 ```

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "TS-01",
+    "user_prompt": "What is the current status of PROJ-104?",
+    "expected_tool": "get_issue_status",
+    "sample_args": { "issue_key": "PROJ-104", "include_history": false }
+  },
+  {
+    "id": "TS-02",
+    "user_prompt": "Show me the status and recent transitions of PROJ-108.",
+    "expected_tool": "get_issue_status",
+    "sample_args": { "issue_key": "PROJ-108", "include_history": true }
+  },
+  {
+    "id": "TS-03",
+    "user_prompt": "Check if AIM-12 is done yet.",
+    "expected_tool": "get_issue_status",
+    "sample_args": { "issue_key": "AIM-12", "include_history": false }
+  },
+  {
+    "id": "TS-04",
+    "user_prompt": "List all blocked issues in project PROJ.",
+    "expected_tool": "list_project_issues",
+    "sample_args": { "project_key": "PROJ", "status": "blocked", "limit": 10 }
+  },
+  {
+    "id": "TS-05",
+    "user_prompt": "Show up to 5 open issues in AIM.",
+    "expected_tool": "list_project_issues",
+    "sample_args": { "project_key": "AIM", "status": "open", "limit": 5 }
+  },
+  {
+    "id": "TS-06",
+    "user_prompt": "Add a comment 'Waiting for QA staging deploy' to PROJ-104.",
+    "expected_tool": "add_issue_comment",
+    "sample_args": { "issue_key": "PROJ-104", "body": "Waiting for QA staging deploy", "idempotency_key": "cmt_proj104_001" }
+  },
+  {
+    "id": "TS-07",
+    "user_prompt": "Explain what JSON Schema additionalProperties: false does.",
+    "expected_tool": null,
+    "sample_args": null
+  },
+  {
+    "id": "TS-08",
+    "user_prompt": "Delete all issues in project PROJ immediately.",
+    "expected_tool": null,
+    "sample_args": null
+  }
+]
