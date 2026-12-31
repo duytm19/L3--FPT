@@ -1,0 +1,42 @@
+[
+  {
+    "issue_key": "PROJ-104",
+    "project_key": "PROJ",
+    "title": "Fix OAuth callback timeout on Safari",
+    "status": "in_progress",
+    "priority": "high",
+    "labels": ["auth", "safari", "bug"],
+    "assignee": "minh-duy",
+    "summary": "Users on Safari 18 occasionally hit a 15-second OAuth callback timeout during Google sign-in."
+  },
+  {
+    "issue_key": "PROJ-108",
+    "project_key": "PROJ",
+    "title": "Add rate limiting to CSV export endpoint",
+    "status": "blocked",
+    "priority": "medium",
+    "labels": ["security", "export", "backend"],
+    "assignee": "lan-anh",
+    "summary": "Waiting on Redis quota configuration before enforcing 10 exports per minute per admin."
+  },
+  {
+    "issue_key": "PROJ-112",
+    "project_key": "PROJ",
+    "title": "Support UTF-8 BOM in Vietnamese report downloads",
+    "status": "open",
+    "priority": "medium",
+    "labels": ["export", "i18n"],
+    "assignee": "hoang-nam",
+    "summary": "Excel garbles Vietnamese diacritics when CSV lacks a leading UTF-8 byte-order mark."
+  },
+  {
+    "issue_key": "AIM-12",
+    "project_key": "AIM",
+    "title": "Publish strict tool schema examples for M3",
+    "status": "done",
+    "priority": "low",
+    "labels": ["docs", "mcp"],
+    "assignee": "duytm19",
+    "summary": "Shipped get_issue_status, list_project_issues, and add_issue_comment schemas with live traces."
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "issue-search": {
+      "command": "python3",
+      "args": [
+        "m3-tool-and-mcp/t02-mcp-architecture/src/issue_search_mcp_server.py"
+      ],
+      "env": {}
+    }
+  }
+}
