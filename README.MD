@@ -32,6 +32,9 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [A07 — Subagents](./m4-agent/a07-subagents/README.md): 2 subagent cô lập context (`log-investigator`, `test-verifier`, `max_depth=1`), orchestrator chạy song song độc lập trả tóm tắt gọn và 4 unit tests.
 - [A08 — Observability & failure modes](./m4-agent/a08-observability-and-failure-modes/README.md): 5 trace chuẩn (`trace_id`, spans, tokens, latency, `stop_reason`), phân loại 4 failure class kèm alert và tự sinh regression eval cases.
 
+### Module 5 · Multi-agent (`m5-multi-agent/`)
+- [M01 — Agent multiplexing](./m5-multi-agent/m01-agent-multiplexing/README.md): 3 phiên agent song song (Tests, Docs, API Review), branch/worktree riêng, kiểm chứng 0 file overlap và báo cáo gộp.
+
 ## Quy ước thư mục cho các bài tiếp theo
 
 ```text
@@ -59,4 +62,6 @@ m4-agent/
 ├── a06-guardrails-hooks-hitl/
 ├── a07-subagents/
 └── a08-observability-and-failure-modes/
+m5-multi-agent/
+└── m01-agent-multiplexing/
 ```

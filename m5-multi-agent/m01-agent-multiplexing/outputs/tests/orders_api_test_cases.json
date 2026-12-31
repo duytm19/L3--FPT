@@ -1,0 +1,6 @@
+[
+  { "id": "ORD-TC-01", "endpoint": "POST /api/orders", "scenario": "valid order payload", "expected_status": 201 },
+  { "id": "ORD-TC-02", "endpoint": "POST /api/orders", "scenario": "missing idempotency_key header", "expected_status": 400 },
+  { "id": "ORD-TC-03", "endpoint": "GET /api/orders/ORD-999", "scenario": "non-existent order ID", "expected_status": 404 },
+  { "id": "ORD-TC-04", "endpoint": "POST /api/orders/ORD-101/cancel", "scenario": "already shipped order", "expected_status": 409 }
+]
