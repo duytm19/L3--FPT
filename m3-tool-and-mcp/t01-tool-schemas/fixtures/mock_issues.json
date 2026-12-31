@@ -1,0 +1,43 @@
+{
+  "PROJ-104": {
+    "issue_key": "PROJ-104",
+    "project_key": "PROJ",
+    "title": "Fix OAuth callback timeout on Safari",
+    "status": "in_progress",
+    "priority": "high",
+    "assignee": "minh-duy",
+    "updated_at": "2026-12-30T14:22:00Z",
+    "history": [
+      { "at": "2026-12-28T09:00:00Z", "from": "open", "to": "in_progress", "by": "minh-duy" }
+    ],
+    "comments": []
+  },
+  "PROJ-108": {
+    "issue_key": "PROJ-108",
+    "project_key": "PROJ",
+    "title": "Add rate limiting to export endpoint",
+    "status": "blocked",
+    "priority": "medium",
+    "assignee": "lan-anh",
+    "updated_at": "2026-12-30T16:05:00Z",
+    "history": [
+      { "at": "2026-12-29T10:15:00Z", "from": "open", "to": "in_progress", "by": "lan-anh" },
+      { "at": "2026-12-30T16:05:00Z", "from": "in_progress", "to": "blocked", "by": "lan-anh" }
+    ],
+    "comments": []
+  },
+  "AIM-12": {
+    "issue_key": "AIM-12",
+    "project_key": "AIM",
+    "title": "Publish tool schema examples for M3",
+    "status": "done",
+    "priority": "low",
+    "assignee": "duytm19",
+    "updated_at": "2026-12-31T08:10:00Z",
+    "history": [
+      { "at": "2026-12-30T08:00:00Z", "from": "open", "to": "in_progress", "by": "duytm19" },
+      { "at": "2026-12-31T08:10:00Z", "from": "in_progress", "to": "done", "by": "duytm19" }
+    ],
+    "comments": []
+  }
+}
