@@ -1,0 +1,9 @@
+{
+  "tenant:fpt-l3": {
+    "backfill_chunk_size": {
+      "value": "5000 (verified lag < 2s)",
+      "source": "step13-checkpoint",
+      "updated_on": "2026-12-31"
+    }
+  }
+}
