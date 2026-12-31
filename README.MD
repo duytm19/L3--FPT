@@ -22,6 +22,9 @@ Kho lưu trữ bài tập thực hành theo lộ trình [AIM Training](https://a
 - [T02 — MCP architecture](./m3-tool-and-mcp/t02-mcp-architecture/README.md): MCP server thật `issue-search-mcp` qua JSON-RPC 2.0 (`stdio`), đủ 3 primitives (`tools`, `resources`, `prompts`), client demo, `mcp_config.example.json` và 6 integration tests.
 - [T03 — MCP permissions](./m3-tool-and-mcp/t03-mcp-permissions/README.md): Chính sách `allow`/`ask`/`deny` + OAuth 2.1 scope/audience binding + threat model, defense-in-depth chặn `delete_issue` ở cả Host lẫn Server, redacted audit log và 8 unit tests.
 
+### Module 4 · Agent (`m4-agent/`)
+- [A01 — Agent loop](./m4-agent/a01-agent-loop/README.md): Vòng lặp agent gỡ lỗi CI có giới hạn cứng (`max_turns`, `token_budget`, `deadline_seconds`, repeat/oscillation detector), xử lý tường minh mọi `stop_reason`, completion gate và 10 unit tests.
+
 ## Quy ước thư mục cho các bài tiếp theo
 
 ```text
@@ -40,4 +43,6 @@ m3-tool-and-mcp/
 ├── t01-tool-schemas/
 ├── t02-mcp-architecture/
 └── t03-mcp-permissions/
+m4-agent/
+└── a01-agent-loop/
 ```

@@ -1,0 +1,23 @@
+=== A01 Bounded Agent Loop Execution Log (CI Debugging Case Study) ===
+
+[1_ci_debug_success] status=DONE | turns=5 | tokens=1050 | last_stop_reason=end_turn | tests_passed=True
+  summary: Verified completion gate passed: CI tests green after patching ['src/auth.py'].
+
+[2_limit_max_turns] status=MAX_TURNS_EXCEEDED | turns=3 | tokens=360 | last_stop_reason=tool_use | tests_passed=False
+  summary: Stopped at max_turns=3 with partial progress.
+
+[3_limit_token_budget] status=TOKEN_BUDGET_EXCEEDED | turns=2 | tokens=900 | last_stop_reason=tool_use | tests_passed=False
+  summary: Response exceeded budget (900/800 tokens).
+
+[4_no_progress_repeat_guard] status=NO_PROGRESS_LOOP | turns=3 | tokens=300 | last_stop_reason=tool_use | tests_passed=False
+  summary: Blocked identical call 'get_ci_logs' repeated 3 times (limit=3).
+
+[5_stop_max_tokens] status=TRUNCATED_MAX_TOKENS | turns=1 | tokens=300 | last_stop_reason=max_tokens | tests_passed=False
+  summary: Model output truncated at max_tokens; never treated as success or parsed as complete JSON.
+
+[6_stop_refusal] status=REFUSAL_ESCALATED | turns=1 | tokens=90 | last_stop_reason=refusal | tests_passed=False
+  summary: Model declined the request; stopped immediately, logged, and escalated to human (no auto-retry).
+
+[7_stop_pause_turn_resumed] status=DONE | turns=3 | tokens=370 | last_stop_reason=end_turn | tests_passed=True
+  summary: Verified completion gate passed: CI tests green after patching ['src/auth.py'].
+

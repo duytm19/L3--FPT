@@ -1,0 +1,338 @@
+{
+  "1_ci_debug_success": {
+    "status": "DONE",
+    "turns": 5,
+    "tokens_used": 1050,
+    "elapsed_seconds": 0.000123,
+    "last_stop_reason": "end_turn",
+    "ci_tests_passed": true,
+    "patched_files": [
+      "src/auth.py"
+    ],
+    "summary": "Verified completion gate passed: CI tests green after patching ['src/auth.py'].",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "tool_use",
+        "tokens_delta": 220,
+        "tokens_total": 220
+      },
+      {
+        "turn": 1,
+        "tool": "get_ci_logs",
+        "fp": "dcf7d52a4177",
+        "is_error": false,
+        "output": "FAILED tests/test_auth.py::test_expiry \u2014 AssertionError: expected 401, got 200"
+      },
+      {
+        "turn": 2,
+        "stop_reason": "tool_use",
+        "tokens_delta": 240,
+        "tokens_total": 460
+      },
+      {
+        "turn": 2,
+        "tool": "read_file",
+        "fp": "fe8d27d1c514",
+        "is_error": false,
+        "output": "Read src/auth.py: line 42 returns 200 when token is expired."
+      },
+      {
+        "turn": 3,
+        "stop_reason": "tool_use",
+        "tokens_delta": 260,
+        "tokens_total": 720
+      },
+      {
+        "turn": 3,
+        "tool": "apply_patch",
+        "fp": "a1242472dc09",
+        "is_error": false,
+        "output": "Patched src/auth.py: return HTTP 401 when exp < now."
+      },
+      {
+        "turn": 4,
+        "stop_reason": "tool_use",
+        "tokens_delta": 180,
+        "tokens_total": 900
+      },
+      {
+        "turn": 4,
+        "tool": "run_tests",
+        "fp": "3caca74da562",
+        "is_error": false,
+        "output": "PASS: 18/18 tests green."
+      },
+      {
+        "turn": 5,
+        "stop_reason": "end_turn",
+        "tokens_delta": 150,
+        "tokens_total": 1050
+      },
+      {
+        "turn": 5,
+        "completion_gate": true,
+        "reason": "CI tests green after patching ['src/auth.py']."
+      },
+      {
+        "event": "exit",
+        "status": "DONE",
+        "summary": "Verified completion gate passed: CI tests green after patching ['src/auth.py'].",
+        "turns": 5,
+        "tokens": 1050
+      }
+    ]
+  },
+  "2_limit_max_turns": {
+    "status": "MAX_TURNS_EXCEEDED",
+    "turns": 3,
+    "tokens_used": 360,
+    "elapsed_seconds": 2.4e-05,
+    "last_stop_reason": "tool_use",
+    "ci_tests_passed": false,
+    "patched_files": [],
+    "summary": "Stopped at max_turns=3 with partial progress.",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "tool_use",
+        "tokens_delta": 120,
+        "tokens_total": 120
+      },
+      {
+        "turn": 1,
+        "tool": "read_file",
+        "fp": "6e7be09f032c",
+        "is_error": false,
+        "output": "Read file_1.py: line 42 returns 200 when token is expired."
+      },
+      {
+        "turn": 2,
+        "stop_reason": "tool_use",
+        "tokens_delta": 120,
+        "tokens_total": 240
+      },
+      {
+        "turn": 2,
+        "tool": "read_file",
+        "fp": "04aba3c35f22",
+        "is_error": false,
+        "output": "Read file_2.py: line 42 returns 200 when token is expired."
+      },
+      {
+        "turn": 3,
+        "stop_reason": "tool_use",
+        "tokens_delta": 120,
+        "tokens_total": 360
+      },
+      {
+        "turn": 3,
+        "tool": "read_file",
+        "fp": "c66e2a88301c",
+        "is_error": false,
+        "output": "Read file_3.py: line 42 returns 200 when token is expired."
+      },
+      {
+        "event": "exit",
+        "status": "MAX_TURNS_EXCEEDED",
+        "summary": "Stopped at max_turns=3 with partial progress.",
+        "turns": 3,
+        "tokens": 360
+      }
+    ]
+  },
+  "3_limit_token_budget": {
+    "status": "TOKEN_BUDGET_EXCEEDED",
+    "turns": 2,
+    "tokens_used": 900,
+    "elapsed_seconds": 1e-05,
+    "last_stop_reason": "tool_use",
+    "ci_tests_passed": false,
+    "patched_files": [],
+    "summary": "Response exceeded budget (900/800 tokens).",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "tool_use",
+        "tokens_delta": 450,
+        "tokens_total": 450
+      },
+      {
+        "turn": 1,
+        "tool": "read_file",
+        "fp": "725b61365389",
+        "is_error": false,
+        "output": "Read big_1.py: line 42 returns 200 when token is expired."
+      },
+      {
+        "turn": 2,
+        "stop_reason": "tool_use",
+        "tokens_delta": 450,
+        "tokens_total": 900
+      },
+      {
+        "event": "exit",
+        "status": "TOKEN_BUDGET_EXCEEDED",
+        "summary": "Response exceeded budget (900/800 tokens).",
+        "turns": 2,
+        "tokens": 900
+      }
+    ]
+  },
+  "4_no_progress_repeat_guard": {
+    "status": "NO_PROGRESS_LOOP",
+    "turns": 3,
+    "tokens_used": 300,
+    "elapsed_seconds": 1.7e-05,
+    "last_stop_reason": "tool_use",
+    "ci_tests_passed": false,
+    "patched_files": [],
+    "summary": "Blocked identical call 'get_ci_logs' repeated 3 times (limit=3).",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "tool_use",
+        "tokens_delta": 100,
+        "tokens_total": 100
+      },
+      {
+        "turn": 1,
+        "tool": "get_ci_logs",
+        "fp": "dcf7d52a4177",
+        "is_error": false,
+        "output": "FAILED tests/test_auth.py::test_expiry \u2014 AssertionError: expected 401, got 200"
+      },
+      {
+        "turn": 2,
+        "stop_reason": "tool_use",
+        "tokens_delta": 100,
+        "tokens_total": 200
+      },
+      {
+        "turn": 2,
+        "tool": "get_ci_logs",
+        "fp": "dcf7d52a4177",
+        "is_error": false,
+        "output": "FAILED tests/test_auth.py::test_expiry \u2014 AssertionError: expected 401, got 200"
+      },
+      {
+        "turn": 3,
+        "stop_reason": "tool_use",
+        "tokens_delta": 100,
+        "tokens_total": 300
+      },
+      {
+        "event": "exit",
+        "status": "NO_PROGRESS_LOOP",
+        "summary": "Blocked identical call 'get_ci_logs' repeated 3 times (limit=3).",
+        "turns": 3,
+        "tokens": 300
+      }
+    ]
+  },
+  "5_stop_max_tokens": {
+    "status": "TRUNCATED_MAX_TOKENS",
+    "turns": 1,
+    "tokens_used": 300,
+    "elapsed_seconds": 2e-06,
+    "last_stop_reason": "max_tokens",
+    "ci_tests_passed": false,
+    "patched_files": [],
+    "summary": "Model output truncated at max_tokens; never treated as success or parsed as complete JSON.",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "max_tokens",
+        "tokens_delta": 300,
+        "tokens_total": 300
+      },
+      {
+        "event": "exit",
+        "status": "TRUNCATED_MAX_TOKENS",
+        "summary": "Model output truncated at max_tokens; never treated as success or parsed as complete JSON.",
+        "turns": 1,
+        "tokens": 300
+      }
+    ]
+  },
+  "6_stop_refusal": {
+    "status": "REFUSAL_ESCALATED",
+    "turns": 1,
+    "tokens_used": 90,
+    "elapsed_seconds": 2e-06,
+    "last_stop_reason": "refusal",
+    "ci_tests_passed": false,
+    "patched_files": [],
+    "summary": "Model declined the request; stopped immediately, logged, and escalated to human (no auto-retry).",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "refusal",
+        "tokens_delta": 90,
+        "tokens_total": 90
+      },
+      {
+        "event": "exit",
+        "status": "REFUSAL_ESCALATED",
+        "summary": "Model declined the request; stopped immediately, logged, and escalated to human (no auto-retry).",
+        "turns": 1,
+        "tokens": 90
+      }
+    ]
+  },
+  "7_stop_pause_turn_resumed": {
+    "status": "DONE",
+    "turns": 3,
+    "tokens_used": 370,
+    "elapsed_seconds": 1.3e-05,
+    "last_stop_reason": "end_turn",
+    "ci_tests_passed": true,
+    "patched_files": [
+      "src/auth.py"
+    ],
+    "summary": "Verified completion gate passed: CI tests green after patching ['src/auth.py'].",
+    "events": [
+      {
+        "turn": 1,
+        "stop_reason": "pause_turn",
+        "tokens_delta": 120,
+        "tokens_total": 120
+      },
+      {
+        "turn": 1,
+        "action": "resume_paused_turn"
+      },
+      {
+        "turn": 2,
+        "stop_reason": "tool_use",
+        "tokens_delta": 150,
+        "tokens_total": 270
+      },
+      {
+        "turn": 2,
+        "tool": "apply_patch",
+        "fp": "a1242472dc09",
+        "is_error": false,
+        "output": "Patched src/auth.py: return HTTP 401 when exp < now."
+      },
+      {
+        "turn": 3,
+        "stop_reason": "end_turn",
+        "tokens_delta": 100,
+        "tokens_total": 370
+      },
+      {
+        "turn": 3,
+        "completion_gate": true,
+        "reason": "CI tests green after patching ['src/auth.py']."
+      },
+      {
+        "event": "exit",
+        "status": "DONE",
+        "summary": "Verified completion gate passed: CI tests green after patching ['src/auth.py'].",
+        "turns": 3,
+        "tokens": 370
+      }
+    ]
+  }
+}
